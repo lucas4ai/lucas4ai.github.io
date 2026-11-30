@@ -1,7 +1,7 @@
 {
   "$schema": "https://yjmm10.github.io/projects.schema.json",
-  "version": 2,
-  "updated": "2026-11-27",
+  "version": 3,
+  "updated": "2026-11-30",
   "wip": [
     {
       "name": { "en": "DocVLM", "zh": "DocVLM" },
@@ -24,61 +24,34 @@
       "status": "brewing"
     }
   ],
-  "projects": [
+  "sources": [
     {
       "id": "academic-skill-nav",
-      "name": { "en": "academic-skill-nav", "zh": "academic-skill-nav" },
-      "tagline": { "en": "Academic skills directory: a catalog of AI-assisted research tools and skills", "zh": "学术技能导航站：AI 辅助科研工具与技能目录" },
-      "description": { "en": "A catalog and directory of AI tools and skills for **research workflows**, spanning paper search, deep reading, writing and more; **purely static with zero build**, deployed on GitHub Pages.", "zh": "面向**科研场景**的 AI 工具与技能目录导航，汇总论文检索、精读、写作等环节的辅助技能；**纯静态、零构建**，部署于 GitHub Pages。" },
-      "status": "released",
-      "category": { "en": "Website", "zh": "网站" },
-      "tags": [
-        { "en": "Directory", "zh": "导航站" },
-        { "en": "AI research", "zh": "AI 科研" },
-        { "en": "Pure static", "zh": "纯静态" }
-      ],
-      "links": {
-        "site": "https://yjmm10.github.io/academic-skill-nav/",
-        "github": "https://github.com/yjmm10/academic-skill-nav"
-      },
-      "launched": "2026-11"
+      "src": "https://yjmm10.github.io/academic-skill-nav/project.json",
+      "homepage": "https://yjmm10.github.io/academic-skill-nav/"
     },
     {
       "id": "xhs-trends",
-      "name": { "en": "xhs-trends", "zh": "xhs-trends" },
-      "tagline": { "en": "Xiaohongshu ecosystem data radar: daily automated tracking of official chart trends", "zh": "小红书生态数据雷达：每日自动追踪官方榜单趋势" },
-      "description": { "en": "**Crawls daily and archives full snapshots**, visualizing inclusion trends across the REDSKILL skill chart × Vibe mini-tool chart; three sections — Overview / SKILL / Mini-tools — plus **one-click shareable data cards**.", "zh": "每日**自动抓取并全量快照存档**，将 REDSKILL 技能榜 × Vibe 小工具榜的收录趋势可视化；设总览 / SKILL / 小工具三大板块，支持**一键生成数据分享卡片**。" },
-      "status": "released",
-      "category": { "en": "Data App", "zh": "数据应用" },
-      "tags": [
-        { "en": "Data visualization", "zh": "数据可视化" },
-        { "en": "Xiaohongshu", "zh": "小红书" },
-        { "en": "Automated collection", "zh": "自动化采集" }
-      ],
-      "links": {
-        "site": "https://yjmm10.github.io/xhs-trends/",
-        "github": "https://github.com/yjmm10/xhs-trends"
-      },
-      "launched": "2026-11"
+      "src": "https://yjmm10.github.io/xhs-trends/project.json",
+      "homepage": "https://yjmm10.github.io/xhs-trends/"
     },
     {
       "id": "lusca-skill",
-      "name": { "en": "lucas-skill", "zh": "lucas-skill" },
-      "tagline": { "en": "A multi-skill workspace for Claude Code: single source + symlinks, edit once and every copy stays fresh", "zh": "Claude Code 多 Skill 工作区：单一源 + symlink，改一处处处最新" },
-      "description": { "en": "Maintains a suite of Claude Code skills through a **single-source + symlink** discovery layer, covering five categories from paper search & deep reading and PDF parsing to tech writing and report-to-blog conversion; ships with its own product website (landing + data + about pages).", "zh": "以**单一源 + symlink** 发现层维护多个 Claude Code skill，覆盖论文检索精读、PDF 解析、科技写作、报告博客化等五类；并为其配套产品官网（落地页 + 数据页 + 关于页）。" },
-      "status": "released",
-      "category": { "en": "Skill Library", "zh": "Skill 库" },
-      "tags": [
-        { "en": "Claude Code", "zh": "Claude Code" },
-        { "en": "Agent Skills", "zh": "Agent Skills" },
-        { "en": "Docs site", "zh": "文档站" }
-      ],
-      "links": {
-        "site": "https://yjmm10.github.io/lusca-skill/",
-        "github": "https://github.com/yjmm10/lusca-skill"
-      },
-      "launched": "2026-07"
+      "src": "https://yjmm10.github.io/lusca-skill/project.json",
+      "homepage": "https://yjmm10.github.io/lusca-skill/"
     },
+    {
+      "id": "tech-digest",
+      "src": "https://yjmm10.github.io/tech-digest/project.json",
+      "homepage": "https://yjmm10.github.io/tech-digest/"
+    },
+    {
+      "id": "mediasync",
+      "src": "https://yjmm10.github.io/MediaSync/project.json",
+      "homepage": "https://yjmm10.github.io/MediaSync/"
+    }
+  ],
+  "local": [
     {
       "id": "csdn-anno",
       "name": { "en": "csdn-anno", "zh": "CSDN 专家标注助手" },
@@ -96,45 +69,6 @@
         "github": "https://github.com/yjmm10/csdn-anno"
       },
       "launched": "2026-07"
-    },
-    {
-      "id": "tech-digest",
-      "name": { "en": "tech-digest", "zh": "tech-digest" },
-      "tagline": { "en": "Multi-source tech intel scraping + AI summaries: weekly reports on GitHub Pages with RSS", "zh": "多源技术情报抓取 + AI 汇总，GitHub Pages 周报站与 RSS" },
-      "description": { "en": "Automatically aggregates tech intel from **Hacker News, arXiv, QbitAI** and other sources, distills it into weekly reports with AI, and publishes them as a static site with **RSS support**. It works in tandem with the Glean auto-distribution system, which delivers these weekly reports.", "zh": "自动聚合 **Hacker News、arXiv、量子位** 等多源技术情报，由 AI 汇总为周报并以静态站形式发布，支持 **RSS 订阅**；与 Glean 自动分发系统协同，站内周报即发布于此。" },
-      "status": "released",
-      "category": { "en": "Website", "zh": "网站" },
-      "tags": [
-        { "en": "Python", "zh": "Python" },
-        { "en": "GitHub Pages", "zh": "GitHub Pages" },
-        { "en": "RSS", "zh": "RSS" },
-        { "en": "AI summaries", "zh": "AI 汇总" }
-      ],
-      "links": {
-        "site": "https://yjmm10.github.io/tech-digest/",
-        "github": "https://github.com/yjmm10/tech-digest",
-        "rss": "https://yjmm10.github.io/tech-digest/feed.xml"
-      },
-      "launched": "2026-04"
-    },
-    {
-      "id": "mediasync",
-      "name": { "en": "MediaSync", "zh": "同步派 MediaSync" },
-      "tagline": { "en": "Sync your article to multiple content platforms in one click — publish once, everywhere at once", "zh": "一键同步文章到多个内容平台，一次发布多平台同步" },
-      "description": { "en": "A **free, open-source** Chrome extension that syncs articles across content platforms — Toutiao, WordPress, Zhihu, Jianshu, Juejin, CSDN, Typecho and more; the product site includes a **platform support matrix**, a changelog and a users wall.", "zh": "**开源免费**的跨平台文章同步 Chrome 扩展，支持今日头条、WordPress、知乎、简书、掘金、CSDN、Typecho 等平台；产品站提供**平台支持表**、更新日志与官网留名区。" },
-      "status": "released",
-      "category": { "en": "Browser Extension", "zh": "浏览器扩展" },
-      "tags": [
-        { "en": "Chrome extension", "zh": "Chrome 扩展" },
-        { "en": "Content distribution", "zh": "内容分发" },
-        { "en": "Cross-platform", "zh": "跨平台" }
-      ],
-      "links": {
-        "site": "https://yjmm10.github.io/MediaSync/",
-        "github": "https://github.com/yjmm10/MediaSync",
-        "download": "https://github.com/yjmm10/MediaSync/releases"
-      },
-      "launched": "2021-05"
     }
   ]
 }

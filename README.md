@@ -31,7 +31,7 @@ Lucas（独立开发者）的个人主页，GitHub Pages 部署后访问：<http
 ## 维护
 
 - **改文案**：直接编辑 `index.html` / `projects.html` 里的文字。
-- **加项目**：编辑 `projects.json` 的 `projects` 数组新增一条（字段见下方接口文档），项目页卡片自动出现；若引用了 `embed-projects.js`，同步更新其内置快照 `SNAPSHOT`。
+- **加项目**：在自己项目仓库 Pages 产物根放 `project.json`（契约 `project.schema.json`），再向主页 `projects.json` 的 `sources` 登记一行 `{id, src, homepage}`；archived/无公开 Pages 的项目走 `local` 代管。详见下方「项目如何接入」；若引用了 `embed-projects.js`，同步更新其内置快照 `SNAPSHOT`。
 - **换图**：替换 `assets/` 下的同名文件；换头像后记得同步更新 `avatar.webp`。
 - **发布**：合并到 `main` 分支并推送，GitHub Pages 自动更新（约 1–2 分钟生效）。本地推送到 GitHub 需要走代理：
 
@@ -61,6 +61,7 @@ python -m http.server 4173 --bind 127.0.0.1 --directory .
 | `GET https://yjmm10.github.io/projects.json` | **项目数据**（卡片字段齐全，可直接渲染卡片） |
 | `GET https://yjmm10.github.io/profile.schema.json` | 个人信息结构定义（JSON Schema） |
 | `GET https://yjmm10.github.io/projects.schema.json` | 项目数据结构定义（status 为固定枚举，对应固定样式） |
+| `GET https://yjmm10.github.io/project.schema.json` | 单个项目条目契约（各项目仓库在自己 Pages 产物根放的 `project.json` 引用它，主页运行时聚合） |
 
 - 返回 `Content-Type: application/json; charset=utf-8`
 - 已开启跨域：`Access-Control-Allow-Origin: *`，任何网站均可直接 fetch
@@ -88,8 +89,17 @@ curl https://yjmm10.github.io/projects.json
 ```
 
 ```js
-const { projects } = await fetch("https://yjmm10.github.io/projects.json").then(r => r.json());
-console.log(projects[0].name.zh, projects[0].status, projects[0].links.site);
+// v3 聚合清单：sources 逐个拉取，local 主页代管
+const m = await fetch("https://yjmm10.github.io/projects.json").then(r => r.json());
+for (const s of m.sources) {
+  const p = await fetch(s.src).then(r => r.json()).catch(() => null); // 失败降级：用 s.id + s.homepage
+  console.log(p ? p.name.zh : s.id, s.homepage);
+}
+console.log(m.local[0].name.zh, m.local[0].status); // csdn-anno released
+```
+
+```bash
+curl https://yjmm10.github.io/academic-skill-nav/project.json  # 某个项目自持的数据文件
 ```
 
 ### 字段说明
@@ -107,7 +117,25 @@ console.log(projects[0].name.zh, projects[0].status, projects[0].links.site);
 | `skills` | `[{category, items}]` | 分方向的详细技能标签 |
 | `thoughts` | `[{en, zh}]` | 个人想法；支持 `**关键词**` 加粗强调语法 |
 
-**projects.json 字段**（v2，每条项目即一张卡片的完整数据）：
+**projects.json 字段**（v3 聚合清单，主页只维护清单与代管条目，项目内容归各项目仓库）：
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `version` | number | 数据结构版本号（当前：3） |
+| `updated` | `YYYY-MM-DD` | 清单最后更新日期 |
+| `wip` | array | 首页「在搞的项目」轻量条目，与项目页互不影响 |
+| `sources` | `[{id, src, homepage}]` | **联邦数据源清单**（按 launched 降序登记）：`src` 指向各项目仓库 Pages 产物根的 `project.json`，页面运行时逐个拉取渲染完整卡片；拉取失败时该卡**降级**——名称显示 `id`、链接指向 `homepage`、副标题显示「数据源暂不可用」，单卡失败不阻塞其他卡片 |
+| `local` | array | **主页代管条目**（完整 project.schema.json 契约字段，行为与 v2 卡片一致）：仅用于仓库 archived / 私有 / 无公开 Pages 产物、无法自持 `project.json` 的项目 |
+
+> **v3 变更（2026-11-30）**：删除旧 `projects` 数组（内容已迁至各项目仓库的 `project.json`），改为 `sources` 联邦清单 + `local` 代管，主页从「数据维护方」转为「聚合展示方」；新增 `project.schema.json` 单条目契约。项目接入方式见下方「项目如何接入」。旧引用方若依赖 `projects` 字段请改为聚合 `sources`。
+
+> **v2 变更（2026-11-27）**：`stack` → `tags`；`links.homepage` → `links.site`；`links` 改为开放键（未知键键名兜底展示）；新增 `category` / `launched` / `updated` / `highlights`，`description` 支持 `**强调**`；卡片新增 meta 行（`category · launched`），按 `launched` 降序排列。
+
+> `projects.json` 里 `wip` 与 `sources` / `local` **相互独立**：
+> - **`wip`** —— 首页「在搞的项目」轻量条目（name + tagline + status），正在折腾的事；
+> - **`sources` + `local`** —— 项目页正式卡片数据：`sources` 运行时联邦拉取 5 个站点仓库（academic-skill-nav、xhs-trends、lusca-skill、tech-digest、MediaSync），`local` 内联代管 1 个（csdn-anno，仓库 archived 只读）。
+
+**project.json 字段**（project.schema.json 契约，各项目仓库自持；`local` 代管条目同构）：
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
@@ -124,13 +152,20 @@ console.log(projects[0].name.zh, projects[0].status, projects[0].links.site);
 | `highlights` | `[{en, zh}]` | 亮点列表（可选，预留字段：当前卡片为视觉干净不渲染） |
 | `featured` | boolean | 重点展示标记（可选，渲染端可据此排序或加标识） |
 
-> **v2 变更（2026-11-27）**：`stack` → `tags`；`links.homepage` → `links.site`；`links` 改为开放键（未知键键名兜底展示）；新增 `category` / `launched` / `updated` / `highlights`，`description` 支持 `**强调**`；卡片新增 meta 行（`category · launched`），按 `launched` 降序排列。旧引用方请同步字段名。
+**图片也走 JSON 引用**：头像 `avatar` / 备用头像 `avatar_alt` / 微信码 `links.wechat_qr` / 赞赏码 `links.reward_qr` 均在 `profile.json` 中维护，页面加载时自动同步这些图片地址；项目封面用 `project.json`（project.schema.json 契约）的 `image` 字段。
 
-> `projects.json` 里两个数组**相互独立**：
-> - **`wip`** —— 首页「在搞的项目」轻量条目（name + tagline + status），正在折腾的事；
-> - **`projects`** —— 项目页正式项目卡片（含 description/category/tags/links/launched 等全字段），当前已上架 6 个站点项目：academic-skill-nav、xhs-trends、lusca-skill、csdn-anno、tech-digest、MediaSync。
+### 项目如何接入
 
-**图片也走 JSON 引用**：头像 `avatar` / 备用头像 `avatar_alt` / 微信码 `links.wechat_qr` / 赞赏码 `links.reward_qr` 均在 `profile.json` 中维护，页面加载时自动同步这些图片地址；项目封面用 `projects.json` 的 `image` 字段。
+想让自己的项目出现在主页项目标签页，按下面三步走——主页侧唯一维护点就是 `projects.json` 的 `sources` 里登记的那一行：
+
+1. **放数据文件**：在自己项目仓库的 GitHub Pages 产物根放置 `project.json`，`$schema` 指向 `https://yjmm10.github.io/project.schema.json`，字段见契约（必填 `id` / `name` / `tagline` / `status`，可选 `description` / `category` / `tags` / `links` / `launched` / `updated` / `image` / `highlights` / `featured`）。内容以项目仓库为唯一维护方，主页不代改。
+2. **登记一行清单**：向主页仓库 `projects.json` 的 `sources` 数组提一行 `{ "id", "src", "homepage" }`（`src` = 你的 `project.json` 绝对地址，`homepage` = 站点首页）。页面运行时逐个拉取渲染；单个数据源拉取失败只降级该卡（名称显示 `id`、链接指向 `homepage`、副标题「数据源暂不可用」），不影响其他卡片。
+3. **例外规则（local 代管）**：仓库已 archived / 私有 / 无公开 Pages 产物、无法自持 `project.json` 的项目，由主页 `projects.json` 的 `local` 数组内联完整条目代管（当前唯一：`csdn-anno`，仓库 archived 只读）。若项目日后恢复自持能力，从 `local` 摘出、走 ①② 流程即可。
+
+```bash
+curl https://yjmm10.github.io/academic-skill-nav/project.json   # 自持数据文件示例
+```
+
 | `links` | object | `github` / `email` / `wechat_qr` |
 | `updated` | `YYYY-MM-DD` | 数据最后更新日期 |
 
@@ -158,10 +193,10 @@ console.log(projects[0].name.zh, projects[0].status, projects[0].links.site);
 
 ### 本站自身的渲染约定
 
-本站首页与项目页同样从这两份 JSON 渲染（`index.html` 渲染擅长领域/个人想法/在搞的项目与理念句，`projects.html` 渲染项目卡片网格）；页面内的静态 HTML 仅作为无 JS 环境的回退。**改内容 = 改 JSON，页面自动更新。**
+本站首页与项目页同样从这两份 JSON 渲染（`index.html` 渲染擅长领域/个人想法/在搞的项目与理念句；`projects.html` 渲染项目卡片网格——v3 起卡片数据 = `sources` 运行时联邦拉取 + `local` 内联代管，全部数据源就绪后一次性渲染）；页面内的静态 HTML 仅作为无 JS 环境的回退。**改项目内容 = 改对应项目仓库的 `project.json`，页面自动更新。**
 
 ### 维护约定
 
-1. 个人信息改 `profile.json`，项目改 `projects.json` —— 只改 JSON，页面自动更新。
+1. 个人信息改 `profile.json`；各项目内容改**各自项目仓库**的 `project.json`（主页不代改）；联邦清单（`sources` 行）/ 代管条目（`local`）/ 首页在搞事项（`wip`）改主页 `projects.json`。
 2. 改完同步更新对应 JSON 里的 `updated` 字段。
-3. 若内容与 `embed.js` / `embed-projects.js` 内置快照（`SNAPSHOT`）不一致，一并更新快照以保持首绘一致。
+3. 若各数据源聚合结果与 `embed.js` / `embed-projects.js` 内置快照（`SNAPSHOT`）不一致，一并更新快照以保持首绘一致。

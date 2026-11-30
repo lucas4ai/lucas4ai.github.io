@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://yjmm10.github.io/projects.schema.json",
   "title": "Lucas Projects",
-  "description": "yjmm10.github.io 项目数据接口（schema v2）。status 为固定枚举，渲染端按枚举套用固定样式：in-progress=砖红 / tinkering=金 / polishing=蓝 / brewing=灰 / released=绿 / archived=浅灰。所有文案字段为 {en, zh} 双语对象。",
+  "description": "yjmm10.github.io 项目数据接口（schema v2）。单个项目条目的独立契约见 project.schema.json：各项目仓库在自己 Pages 产物根放置 project.json 引用该契约，主页 projects.json（v3 起）以 sources 清单运行时聚合各仓数据、local 内联代管无公开 Pages 的项目。status 为固定枚举，渲染端按枚举套用固定样式：in-progress=砖红 / tinkering=金 / polishing=蓝 / brewing=灰 / released=绿 / archived=浅灰。所有文案字段为 {en, zh} 双语对象。",
   "type": "object",
   "required": [
     "projects",

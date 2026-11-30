@@ -8,8 +8,9 @@
  *   data-lang="en|zh|auto"       显示语言（默认 auto：跟随浏览器语言）
  *   data-theme="light|dark|auto" 配色（默认 auto：跟随系统）
  *   data-count="4"               最多显示几条（默认全部）
- * 数据源：https://yjmm10.github.io/projects.json（结构见 projects.schema.json）
- * 组件先用内置快照同步渲染（无加载跳动），随后拉取最新数据，有更新才重绘。
+ * 数据源：https://yjmm10.github.io/projects.json（v3 聚合清单：sources 逐个运行时拉取各项目仓库的 project.json，
+ *   local 内联直出；单个数据源失败时降级为 id+homepage 卡片，不阻塞其他卡片）
+ * 组件先用内置快照同步渲染（无加载跳动），随后拉取聚合结果（全部数据源就绪后），有更新才重绘一次。
  */
 (function () {
   "use strict";
@@ -21,7 +22,8 @@
   var maxCount = parseInt(script.getAttribute("data-count") || "0", 10);
   var targetSel = script.getAttribute("data-target");
 
-  /* 与 projects.json 同步的内置快照（同步首绘，避免跳动）；改 projects.json 后同步更新此处 */
+  /* 与 projects.json 聚合结果（local + sources 拉取结果，launched 降序）同步的内置快照（同步首绘，避免跳动）；
+     主页清单或各项目仓库 project.json 变更后同步更新此处；首绘与远端不一致时组件会拉新重绘 */
   var SNAPSHOT = {
     projects: [
       {
@@ -40,7 +42,8 @@
           site: "https://yjmm10.github.io/academic-skill-nav/",
           github: "https://github.com/yjmm10/academic-skill-nav"
         },
-        launched: "2026-11"
+        launched: "2026-11",
+        image: "https://yjmm10.github.io/academic-skill-nav/assets/cover.png"
       },
       {
         id: "xhs-trends",
@@ -58,7 +61,8 @@
           site: "https://yjmm10.github.io/xhs-trends/",
           github: "https://github.com/yjmm10/xhs-trends"
         },
-        launched: "2026-11"
+        launched: "2026-11",
+        image: "https://raw.githubusercontent.com/yjmm10/xhs-trends/main/assets/cover.png"
       },
       {
         id: "lusca-skill",
@@ -76,7 +80,8 @@
           site: "https://yjmm10.github.io/lusca-skill/",
           github: "https://github.com/yjmm10/lusca-skill"
         },
-        launched: "2026-07"
+        launched: "2026-07",
+        image: "https://yjmm10.github.io/lusca-skill/assets/cover.png"
       },
       {
         id: "csdn-anno",
@@ -114,7 +119,8 @@
           github: "https://github.com/yjmm10/tech-digest",
           rss: "https://yjmm10.github.io/tech-digest/feed.xml"
         },
-        launched: "2026-04"
+        launched: "2026-04",
+        image: "https://yjmm10.github.io/tech-digest/assets/cover.png"
       },
       {
         id: "mediasync",
@@ -133,10 +139,11 @@
           github: "https://github.com/yjmm10/MediaSync",
           download: "https://github.com/yjmm10/MediaSync/releases"
         },
-        launched: "2021-05"
+        launched: "2021-05",
+        image: "https://yjmm10.github.io/MediaSync/assets/cover.png"
       }
     ],
-    updated: "2026-11-27"
+    updated: "2026-11-30"
   };
   var STATUS = {
     "in-progress": { en: "In progress", zh: "进行中", color: "#b0543c" },
@@ -194,6 +201,7 @@
     var cards = shown.map(function (p) {
       var st = STATUS[p.status] || { en: p.status, zh: p.status, color: "#6f675c" };
       var c = st.color;
+      var off = !p.status; /* v3 联邦降级卡片：无 status，副标题显示「数据源暂不可用」 */
       var em = d ? "#d97b4f" : "#b0543c";
       /* description 支持 **关键词** 强调语法（与站内 projects 页一致） */
       var rich = function (s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<b style="color:' + em + ';font-weight:600">$1</b>'); };
@@ -217,8 +225,9 @@
         (p.image ? '<img src="' + esc(p.image) + '" loading="lazy" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:12px">' : "") +
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">' +
         '<b style="font-size:16px">' + esc(t(p.name)) + "</b>" +
-        '<span style="flex:none;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid ' + c + '55;background:' + c + '14;color:' + c + ';white-space:nowrap">' + esc(t(st)) + "</span></div>" +
-        '<p style="margin:8px 0 0;font-size:13px;line-height:1.6;color:' + sub + '">' + esc(t(p.tagline)) + "</p>" +
+        (p.status ? '<span style="flex:none;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid ' + c + '55;background:' + c + '14;color:' + c + ';white-space:nowrap">' + esc(t(st)) + "</span>" : "") +
+        "</div>" +
+        '<p style="margin:8px 0 0;font-size:13px;line-height:1.6;color:' + (off ? (d ? "#e3b25e" : "#a07d1f") : sub) + '">' + esc(t(p.tagline)) + "</p>" +
         (p.description ? '<p style="margin:8px 0 0;font-size:12.5px;line-height:1.65;color:' + sub + '">' + rich(t(p.description)) + "</p>" : "") +
         (tags ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">' + tags + "</div>" : "") +
         (links ? '<div style="display:flex;gap:14px;margin-top:12px;font-size:12.5px">' + links + "</div>" : "") +
@@ -245,13 +254,40 @@
   }
   function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
 
+  /* v3 联邦：sources 逐个拉取，失败降级为 id+homepage 卡片、单卡失败不阻塞其他卡片；local 内联直出 */
+  function degraded(s) {
+    return {
+      id: s.id,
+      name: { en: s.id, zh: s.id },
+      tagline: { en: "Data source temporarily unavailable.", zh: "数据源暂不可用。" },
+      links: { site: s.homepage || s.src }
+    };
+  }
+  function fetchSource(s) {
+    return fetch(s.src, { credentials: "omit" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (p) {
+        if (p && typeof p === "object" && !Array.isArray(p)) delete p.$schema; /* 契约元数据不参与渲染与快照比对 */
+        return p;
+      })
+      .catch(function (e) {
+        if (window.console) console.warn("[lucas-projects] 数据源拉取失败，已降级：", s.id, e);
+        return degraded(s);
+      });
+  }
   function boot() {
     var host = pickHost();
     render(host, SNAPSHOT);                        /* 同步首绘：无加载跳动 */
     fetch(base + "projects.json", { credentials: "omit" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (data) {
-        if (!same({ projects: data.projects }, { projects: SNAPSHOT.projects })) render(host, data);
+      .then(function (m) {
+        var sources = m.sources || [], local = m.local || [];
+        /* 全部数据源就绪（含失败降级）后统一聚合排序，有更新才重绘一次 */
+        /* 远端数据源在前、local 殿后：稳定排序下并列 launched 时保持清单登记顺序（与 v2 一致，如 lusca-skill > csdn-anno） */
+        return Promise.all(sources.map(fetchSource)).then(function (fetched) {
+          var data = { projects: fetched.concat(local).slice().sort(byLaunched) };
+          if (!same({ projects: data.projects }, { projects: SNAPSHOT.projects })) render(host, data);
+        });
       })
       .catch(function (e) {
         if (window.console) console.warn("[lucas-projects] projects.json 拉取失败，已使用内置快照：", e);
