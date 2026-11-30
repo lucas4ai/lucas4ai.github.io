@@ -135,20 +135,20 @@ curl https://yjmm10.github.io/academic-skill-nav/project.json  # 某个项目自
 > - **`wip`** —— 首页「在搞的项目」轻量条目（name + tagline + status），正在折腾的事；
 > - **`sources` + `local`** —— 项目页正式卡片数据：`sources` 运行时联邦拉取 5 个站点仓库（academic-skill-nav、xhs-trends、lusca-skill、tech-digest、MediaSync），`local` 内联代管 1 个（csdn-anno，仓库 archived 只读）。
 
-**project.json 字段**（project.schema.json 契约，各项目仓库自持；`local` 代管条目同构）：
+**project.json 字段**（project.schema.json 契约，各项目仓库自持；`local` 代管条目同构。必填：`id` / `name` / `tagline` / `description` / `status` / `image` / `links`，其余可选；双语字段 en/zh 双全）：
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `id` | string | 项目唯一标识（小写字母/数字/连字符） |
-| `name` / `tagline` | `{en, zh}` | 项目名 / 一句话简介（卡片标题/副标题） |
-| `description` | `{en, zh}` | 正式说明（可选，卡片正文）；支持 `**关键词**` 加粗强调语法 |
+| `name` / `tagline` | `{en, zh}` | 项目名 / 一句话简介（卡片标题/副标题）；必填，en/zh 双全 |
+| `description` | `{en, zh}` | 正式说明（**必填**，卡片正文）；支持 `**关键词**` 加粗强调语法 |
 | `status` | enum | `in-progress` 进行中 / `tinkering` 折腾中 / `polishing` 打磨中 / `brewing` 构思中 / `released` 已上线 / `archived` 已归档。**枚举即样式**：砖红 / 金 / 蓝 / 灰 / 绿 / 浅灰 |
 | `category` | `{en, zh}` | 项目分组（网站/数据应用/浏览器扩展/Skill 库…，可选，卡片 meta 行展示） |
 | `tags` | `[{en, zh}]` | 关键词标签行（可选，v2 替代旧 `stack` 字段） |
-| `links` | object | **开放键**（可选）：已知键 `site` / `github` / `docs` / `rss` / `download` / `blog` 语义化渲染（线上站点/GitHub/文档/RSS/下载/博客），未知键也接受、键名兜底展示，值须为 uri |
+| `links` | object | **开放键**（**必填**，至少 1 个键）：已知键 `site` / `github` / `docs` / `rss` / `download` / `blog` 语义化渲染（线上站点/GitHub/文档/RSS/下载/博客），未知键也接受、键名兜底展示，值须为 uri |
 | `launched` | `YYYY-MM` | 上线时间（可选，卡片 meta 行展示；渲染端按 launched 降序排列） |
 | `updated` | `YYYY-MM-DD` | 项目最近更新（可选） |
-| `image` | uri | 项目封面/配图（可选，卡片顶部渲染缩略图） |
+| `image` | uri | **必填**。项目 Web 界面截图（web UI screenshot），须公网可直连（浏览器无登录可打开）；优先使用仓库地址（GitHub Pages 路径或 raw.githubusercontent.com）；仓库只读/私有时引用公网可直连的仓库现存素材或图床；卡片顶部渲染缩略图 |
 | `highlights` | `[{en, zh}]` | 亮点列表（可选，预留字段：当前卡片为视觉干净不渲染） |
 | `featured` | boolean | 重点展示标记（可选，渲染端可据此排序或加标识） |
 
@@ -158,9 +158,9 @@ curl https://yjmm10.github.io/academic-skill-nav/project.json  # 某个项目自
 
 想让自己的项目出现在主页项目标签页，按下面三步走——主页侧唯一维护点就是 `projects.json` 的 `sources` 里登记的那一行：
 
-1. **放数据文件**：在自己项目仓库的 GitHub Pages 产物根放置 `project.json`，`$schema` 指向 `https://yjmm10.github.io/project.schema.json`，字段见契约（必填 `id` / `name` / `tagline` / `status`，可选 `description` / `category` / `tags` / `links` / `launched` / `updated` / `image` / `highlights` / `featured`）。内容以项目仓库为唯一维护方，主页不代改。
+1. **放数据文件**：在自己项目仓库的 GitHub Pages 产物根放置 `project.json`，`$schema` 指向 `https://yjmm10.github.io/project.schema.json`，字段见契约（必填 `id` / `name` / `tagline` / `description` / `status` / `image` / `links`，其余可选；`image` 请提供项目 **Web 界面截图**，公网可直连、优先仓库地址）。内容以项目仓库为唯一维护方，主页不代改。
 2. **登记一行清单**：向主页仓库 `projects.json` 的 `sources` 数组提一行 `{ "id", "src", "homepage" }`（`src` = 你的 `project.json` 绝对地址，`homepage` = 站点首页）。页面运行时逐个拉取渲染；单个数据源拉取失败只降级该卡（名称显示 `id`、链接指向 `homepage`、副标题「数据源暂不可用」），不影响其他卡片。
-3. **例外规则（local 代管）**：仓库已 archived / 私有 / 无公开 Pages 产物、无法自持 `project.json` 的项目，由主页 `projects.json` 的 `local` 数组内联完整条目代管（当前唯一：`csdn-anno`，仓库 archived 只读）。若项目日后恢复自持能力，从 `local` 摘出、走 ①② 流程即可。
+3. **例外规则（local 代管）**：仓库已 archived / 私有 / 无公开 Pages 产物、无法自持 `project.json` 的项目，由主页 `projects.json` 的 `local` 数组内联完整条目代管（当前唯一：`csdn-anno`，仓库 archived 只读；无法新增 UI 截图，`image` 用现存 logo 顶位）。若项目日后恢复自持能力，从 `local` 摘出、走 ①② 流程即可。
 
 ```bash
 curl https://yjmm10.github.io/academic-skill-nav/project.json   # 自持数据文件示例

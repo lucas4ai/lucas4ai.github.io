@@ -29,7 +29,10 @@
           "id",
           "name",
           "tagline",
-          "status"
+          "description",
+          "status",
+          "image",
+          "links"
         ],
         "properties": {
           "id": {
@@ -39,6 +42,7 @@
           },
           "name": {
             "type": "object",
+            "required": ["en", "zh"],
             "properties": {
               "en": {
                 "type": "string"
@@ -51,6 +55,7 @@
           },
           "tagline": {
             "type": "object",
+            "required": ["en", "zh"],
             "properties": {
               "en": {
                 "type": "string"
@@ -63,6 +68,7 @@
           },
           "description": {
             "type": "object",
+            "required": ["en", "zh"],
             "properties": {
               "en": {
                 "type": "string"
@@ -71,7 +77,7 @@
                 "type": "string"
               }
             },
-            "description": "正式说明（可选）：项目标签页卡片上的完整介绍，支持 **关键词** 强调语法（渲染方式与首页 thoughts 一致）"
+            "description": "正式说明（必填）：项目标签页卡片上的完整介绍，支持 **关键词** 强调语法（渲染方式与首页 thoughts 一致）"
           },
           "status": {
             "type": "string",
@@ -87,6 +93,7 @@
           },
           "category": {
             "type": "object",
+            "required": ["en", "zh"],
             "properties": {
               "en": {
                 "type": "string"
@@ -101,6 +108,7 @@
             "type": "array",
             "items": {
               "type": "object",
+              "required": ["en", "zh"],
               "properties": {
                 "en": {
                   "type": "string"
@@ -114,11 +122,12 @@
           },
           "links": {
             "type": "object",
+            "minProperties": 1,
             "additionalProperties": {
               "type": "string",
               "format": "uri"
             },
-            "description": "项目链接（可选，开放键）：已知键 site/github/docs/rss/download/blog 语义化渲染（线上站点/GitHub/文档/RSS/下载/博客）；未知键也接受，键名兜底展示，值必须为 uri"
+            "description": "项目链接（必填，开放键）：已知键 site/github/docs/rss/download/blog 语义化渲染（线上站点/GitHub/文档/RSS/下载/博客）；未知键也接受，键名兜底展示，值必须为 uri"
           },
           "launched": {
             "type": "string",
@@ -133,12 +142,13 @@
           "image": {
             "type": "string",
             "format": "uri",
-            "description": "项目封面/配图（可选，卡片顶部渲染缩略图）"
+            "description": "必填。项目 Web 界面截图（web UI screenshot），须公网可直连（浏览器无登录可打开）；优先使用仓库地址（GitHub Pages 路径或 raw.githubusercontent.com）；仓库只读/私有时引用公网可直连的仓库现存素材或图床"
           },
           "highlights": {
             "type": "array",
             "items": {
               "type": "object",
+              "required": ["en", "zh"],
               "properties": {
                 "en": {
                   "type": "string"
