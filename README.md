@@ -153,7 +153,7 @@ curl https://yjmm10.github.io/academic-skill-nav/project.json  # 某个项目自
 | `highlights` | `[{en, zh}]` | 亮点列表（可选，渲染为 ⭐ 列表） |
 | `featured` | boolean | 重点展示标记（可选）：卡片加重点描边 + ⭐，组内优先排序 |
 
-**渲染约定（全 schema 驱动）**：卡片按 `name/status → tagline → description → highlights → tags → links → meta` 顺序渲染，每个字段带语义 emoji（🚧🛠️💎☕✅📦 / 💬 / 📝 / ⭐ / 🏷️ / 🌐🐙📚📡⬇️✍️🔗 / 🗂️🚀🔄），emoji 用 `aria-hidden` 不干扰读屏；`logo` 以 22px 小图替代名称前的分类 emoji。**字段无值整块不渲染**，不输出空框；`image` 默认不占布局空间，卡片保持紧凑（说明最多 2 行），**hover / 键盘 focus 时浮出与卡片同宽的 16:9 封面预览层**；点击卡片或 🖼️ 按钮弹出**大图浮层**完整查看截图（`object-fit: contain`），× / Esc / 点背景关闭，无缩放拖拽手势，触屏设备用标题旁的 🖼️ 图标提示；没有 `image` 的项目不显示预览层。项目页按 `category` 分组，组内 `featured` 优先、`launched` 降序，组间按各组最新 `launched` 降序，无分类归入最后的 `Other` 组；嵌入组件 `embed-projects.js` 同样分组，`data-count` 先取前 N 条再分组。
+**渲染约定（全 schema 驱动）**：卡片按 `name/status → tagline → description → highlights → tags → links → meta` 顺序渲染，每个字段带语义 emoji（🚧🛠️💎☕✅📦 / 💬 / 📝 / ⭐ / 🏷️ / 🌐🐙📚📡⬇️✍️🔗 / 🗂️🚀🔄），emoji 用 `aria-hidden` 不干扰读屏；`logo` 以 22px 小图替代名称前的分类 emoji。**字段无值整块不渲染**，不输出空框；`image` 默认不占布局空间，卡片保持紧凑（说明最多 2 行），点击卡片或 🖼️ 按钮弹出**大图浮层**完整查看截图（`object-fit: contain`），× / Esc / 点背景关闭，无缩放拖拽手势；没有 `image` 的项目不显示 🖼️ 入口。项目页按 `category` 分组，组内 `featured` 优先、`launched` 降序，组间按各组最新 `launched` 降序，无分类归入最后的 `Other` 组；项目页刻意收紧间距（分组 20px / 网格 12px / 卡片内部 6px），避免大段留白；嵌入组件 `embed-projects.js` 同样分组，`data-count` 先取前 N 条再分组。
 
 **图片也走 JSON 引用**：头像 `avatar` / 备用头像 `avatar_alt` / 微信码 `links.wechat_qr` / 赞赏码 `links.reward_qr` 均在 `profile.json` 中维护，页面加载时自动同步这些图片地址；项目封面用 `project.json`（project.schema.json 契约）的 `image` 字段。
 

@@ -200,3 +200,13 @@ test("点击卡片里的链接不会触发弹窗", async () => {
   grid.fire("click", { target: { closest: (s) => (s === "a" ? {} : null) }, preventDefault() {} });
   assert.equal(lightbox.hidden, true);
 });
+
+test("项目页间距收紧：分组/网格/卡片内部不留大空档", () => {
+  assert.match(css, /\.page-head\s*\{[^}]*margin-top:\s*0[^}]*padding:\s*18px 0 4px/);
+  assert.match(css, /\.project-group\s*\{[^}]*margin-top:\s*0[^}]*\}/);
+  assert.match(css, /\.project-groups\s*\{[^}]*gap:\s*20px[^}]*margin-top:\s*18px/);
+  assert.match(css, /\.project-grid\s*\{[^}]*gap:\s*12px/);
+  assert.match(css, /\.pc-body\s*\{[^}]*gap:\s*6px[^}]*padding:\s*14px 18px/);
+  assert.match(css, /\.pc-meta\s*\{[^}]*margin-top:\s*0[^}]*\}/);
+  assert.match(css, /\.pc-links\s*\{[^}]*margin-top:\s*2px[^}]*gap:\s*10px/);
+});
