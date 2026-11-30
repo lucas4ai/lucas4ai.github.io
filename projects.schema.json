@@ -1,12 +1,15 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://yjmm10.github.io/projects.schema.json",
-  "title": "Lucas Projects",
-  "description": "yjmm10.github.io 项目数据接口（schema v2）。单个项目条目的独立契约见 project.schema.json：各项目仓库在自己 Pages 产物根放置 project.json 引用该契约，主页 projects.json（v3 起）以 sources 清单运行时聚合各仓数据、local 内联代管无公开 Pages 的项目。status 为固定枚举，渲染端按枚举套用固定样式：in-progress=砖红 / tinkering=金 / polishing=蓝 / brewing=灰 / released=绿 / archived=浅灰。所有文案字段为 {en, zh} 双语对象。",
+  "title": "Lucas Projects (v3)",
+  "description": "yjmm10.github.io 项目数据聚合清单（v3 联邦架构）：sources 为各项目仓库自持 project.json 的拉取清单（主页唯一维护点，运行时聚合渲染，单源失败降级不阻塞）；local 内联代管无公开 Pages 的项目（如 archived 仓库 csdn-anno）；wip 为首页「在搞的项目」轻量条目，与项目页相互独立。单个项目条目的独立契约见 project.schema.json（local 条目与其同构，含 logo 必填）。status 为固定枚举，渲染端按枚举套用固定样式：in-progress=砖红 / tinkering=金 / polishing=蓝 / brewing=灰 / released=绿 / archived=浅灰。所有文案字段为 {en, zh} 双语对象。",
   "type": "object",
   "required": [
-    "projects",
-    "updated"
+    "version",
+    "updated",
+    "sources",
+    "local",
+    "wip"
   ],
   "properties": {
     "$schema": {
@@ -14,164 +17,210 @@
     },
     "version": {
       "type": "number",
-      "description": "数据结构版本号（当前：2）"
+      "description": "数据结构版本号（当前：3）"
     },
     "updated": {
       "type": "string",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
       "description": "数据最后更新日期（YYYY-MM-DD）"
     },
-    "projects": {
+    "sources": {
       "type": "array",
+      "description": "联邦源清单：每个公开 Pages 项目仓库自持 project.json（契约见 project.schema.json），主页仅维护此清单并运行时拉取",
       "items": {
         "type": "object",
         "required": [
           "id",
-          "name",
-          "tagline",
-          "description",
-          "status",
-          "image",
-          "links",
-          "logo"
+          "src",
+          "homepage"
         ],
         "properties": {
           "id": {
             "type": "string",
             "pattern": "^[a-z0-9-]+$",
-            "description": "项目唯一标识（小写字母/数字/连字符）"
+            "description": "项目唯一标识（与该项目 project.json 的 id 一致）"
           },
-          "name": {
-            "type": "object",
-            "required": ["en", "zh"],
-            "properties": {
-              "en": {
-                "type": "string"
-              },
-              "zh": {
-                "type": "string"
-              }
-            },
-            "description": "项目名（卡片标题）"
-          },
-          "tagline": {
-            "type": "object",
-            "required": ["en", "zh"],
-            "properties": {
-              "en": {
-                "type": "string"
-              },
-              "zh": {
-                "type": "string"
-              }
-            },
-            "description": "一句话简介（卡片副标题）"
-          },
-          "description": {
-            "type": "object",
-            "required": ["en", "zh"],
-            "properties": {
-              "en": {
-                "type": "string"
-              },
-              "zh": {
-                "type": "string"
-              }
-            },
-            "description": "正式说明（必填）：项目标签页卡片上的完整介绍，支持 **关键词** 强调语法（渲染方式与首页 thoughts 一致）"
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "in-progress",
-              "tinkering",
-              "polishing",
-              "brewing",
-              "released",
-              "archived"
-            ],
-            "description": "固定状态枚举，UI 据此套用固定颜色样式"
-          },
-          "category": {
-            "type": "object",
-            "required": ["en", "zh"],
-            "properties": {
-              "en": {
-                "type": "string"
-              },
-              "zh": {
-                "type": "string"
-              }
-            },
-            "description": "项目分组（可选，如 网站/数据应用/浏览器扩展/Skill 库；卡片 meta 行展示）"
-          },
-          "tags": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "required": ["en", "zh"],
-              "properties": {
-                "en": {
-                  "type": "string"
-                },
-                "zh": {
-                  "type": "string"
-                }
-              }
-            },
-            "description": "关键词标签行（可选，替代 v1 的 stack 字段）"
-          },
-          "links": {
-            "type": "object",
-            "minProperties": 1,
-            "additionalProperties": {
-              "type": "string",
-              "format": "uri"
-            },
-            "description": "项目链接（必填，开放键）：已知键 site/github/docs/rss/download/blog 语义化渲染（线上站点/GitHub/文档/RSS/下载/博客）；未知键也接受，键名兜底展示，值必须为 uri"
-          },
-          "launched": {
-            "type": "string",
-            "pattern": "^\\d{4}-\\d{2}$",
-            "description": "上线时间（YYYY-MM，卡片 meta 行展示）"
-          },
-          "updated": {
-            "type": "string",
-            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-            "description": "项目最近更新（YYYY-MM-DD）"
-          },
-          "image": {
+          "src": {
             "type": "string",
             "format": "uri",
-            "description": "必填。项目 Web 界面截图（web UI screenshot），须公网可直连（浏览器无登录可打开）；优先使用仓库地址（GitHub Pages 路径或 raw.githubusercontent.com）；仓库只读/私有时引用公网可直连的仓库现存素材或图床"
+            "description": "该项目 project.json 的公网地址"
           },
-          "logo": {
+          "homepage": {
             "type": "string",
             "format": "uri",
-            "description": "必填。项目 logo / 图标（正方形优先，公网可直连，优先仓库地址）；渲染在项目名前的 22px 圆角小图，缺失时回退分类 emoji"
-          },
-          "highlights": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "required": ["en", "zh"],
-              "properties": {
-                "en": {
-                  "type": "string"
-                },
-                "zh": {
-                  "type": "string"
-                }
-              }
-            },
-            "description": "亮点列表（可选，预留字段）"
-          },
-          "featured": {
-            "type": "boolean",
-            "description": "是否重点展示（可选，渲染端可据此排序或加标识）"
+            "description": "项目主页地址"
           }
-        }
+        },
+        "additionalProperties": false
       }
+    },
+    "local": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "tagline",
+        "description",
+        "status",
+        "image",
+        "links",
+        "logo"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "项目唯一标识（小写字母/数字/连字符）"
+        },
+        "name": {
+          "type": "object",
+          "required": [
+            "en",
+            "zh"
+          ],
+          "properties": {
+            "en": {
+              "type": "string"
+            },
+            "zh": {
+              "type": "string"
+            }
+          },
+          "description": "项目名（卡片标题）"
+        },
+        "tagline": {
+          "type": "object",
+          "required": [
+            "en",
+            "zh"
+          ],
+          "properties": {
+            "en": {
+              "type": "string"
+            },
+            "zh": {
+              "type": "string"
+            }
+          },
+          "description": "一句话简介（卡片副标题）"
+        },
+        "description": {
+          "type": "object",
+          "required": [
+            "en",
+            "zh"
+          ],
+          "properties": {
+            "en": {
+              "type": "string"
+            },
+            "zh": {
+              "type": "string"
+            }
+          },
+          "description": "正式说明（必填）：项目标签页卡片上的完整介绍，支持 **关键词** 强调语法（渲染方式与首页 thoughts 一致）"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "in-progress",
+            "tinkering",
+            "polishing",
+            "brewing",
+            "released",
+            "archived"
+          ],
+          "description": "固定状态枚举，UI 据此套用固定颜色样式"
+        },
+        "category": {
+          "type": "object",
+          "required": [
+            "en",
+            "zh"
+          ],
+          "properties": {
+            "en": {
+              "type": "string"
+            },
+            "zh": {
+              "type": "string"
+            }
+          },
+          "description": "项目分组（可选，如 网站/数据应用/浏览器扩展/Skill 库；卡片 meta 行展示）"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "en",
+              "zh"
+            ],
+            "properties": {
+              "en": {
+                "type": "string"
+              },
+              "zh": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "关键词标签行（可选，替代 v1 的 stack 字段）"
+        },
+        "links": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "format": "uri"
+          },
+          "description": "项目链接（必填，开放键）：已知键 site/github/docs/rss/download/blog 语义化渲染（线上站点/GitHub/文档/RSS/下载/博客）；未知键也接受，键名兜底展示，值必须为 uri"
+        },
+        "launched": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}$",
+          "description": "上线时间（YYYY-MM，卡片 meta 行展示）"
+        },
+        "updated": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "项目最近更新（YYYY-MM-DD）"
+        },
+        "image": {
+          "type": "string",
+          "format": "uri",
+          "description": "必填。项目 Web 界面截图（web UI screenshot），须公网可直连（浏览器无登录可打开）；优先使用仓库地址（GitHub Pages 路径或 raw.githubusercontent.com）；仓库只读/私有时引用公网可直连的仓库现存素材或图床"
+        },
+        "logo": {
+          "type": "string",
+          "format": "uri",
+          "description": "必填。项目 logo / 图标（正方形优先，公网可直连，优先仓库地址）；渲染在项目名前的 22px 圆角小图，缺失时回退分类 emoji"
+        },
+        "highlights": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "en",
+              "zh"
+            ],
+            "properties": {
+              "en": {
+                "type": "string"
+              },
+              "zh": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "亮点列表（可选，预留字段）"
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "是否重点展示（可选，渲染端可据此排序或加标识）"
+        }
+      },
+      "description": "内联代管项目（无公开 Pages 或仓库 archived，如 csdn-anno）：条目结构与 project.schema.json 契约同构（logo 必填）"
     },
     "wip": {
       "type": "array",
@@ -220,5 +269,6 @@
         }
       }
     }
-  }
+  },
+  "additionalProperties": false
 }

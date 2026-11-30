@@ -60,7 +60,7 @@ python -m http.server 4173 --bind 127.0.0.1 --directory .
 | `GET https://yjmm10.github.io/profile.json` | **个人信息**（身份/理念/技能/想法/联系方式） |
 | `GET https://yjmm10.github.io/projects.json` | **项目数据**（卡片字段齐全，可直接渲染卡片） |
 | `GET https://yjmm10.github.io/profile.schema.json` | 个人信息结构定义（JSON Schema） |
-| `GET https://yjmm10.github.io/projects.schema.json` | 项目数据结构定义（status 为固定枚举，对应固定样式） |
+| `GET https://yjmm10.github.io/projects.schema.json` | 项目数据聚合清单结构定义（v3：sources + local + wip；status 为固定枚举，对应固定样式） |
 | `GET https://yjmm10.github.io/project.schema.json` | 单个项目条目契约（各项目仓库在自己 Pages 产物根放的 `project.json` 引用它，主页运行时聚合） |
 
 - 返回 `Content-Type: application/json; charset=utf-8`
