@@ -2,6 +2,7 @@
    色板取自头像：暖瓷底、砖红毛衣、金色星光、暖墨文字 */
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
 
 :root {
   color-scheme: light;
@@ -769,18 +770,35 @@ footer .top-btn svg { width: 13px; height: 13px; }
   .skill-pop:hover .tip, .skill-pop:focus-within .tip { transform: translateX(-50%) translateY(0) scale(1); }
 }
 
-/* ===== 项目卡片（数据源：projects.json，status 枚举对应固定样式） ===== */
-.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 30px; }
+/* ===== 项目分组与卡片（schema v3：projects[] 全字段渲染，缺值整块不渲染） ===== */
+.project-groups { display: flex; flex-direction: column; gap: 34px; margin-top: 30px; }
+.project-group > .pg-title {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 0 14px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--ink);
+}
+.pg-count { font-family: var(--mono); font-size: 11px; color: var(--ink-2); border: 1px solid var(--card-line); border-radius: 999px; padding: 1px 8px; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 18px; }
 .project-card {
-  display: flex; flex-direction: column; gap: 10px;
-  padding: 22px 24px 20px;
+  position: relative; display: flex; flex-direction: column; overflow: visible; padding: 0;
   background: var(--surface); border: 1px solid var(--card-line); border-radius: 16px;
   box-shadow: var(--shadow);
   transition: transform .18s ease, box-shadow .18s ease;
 }
 .project-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.project-card.is-featured { border-color: color-mix(in srgb, var(--gold) 60%, var(--card-line)); }
+/* 封面入口：卡片/🖼️ 按钮点击弹出大图，不用缩放拖拽 */
+.pc-cover-btn { flex: none; appearance: none; border: 1px solid var(--card-line); background: transparent; color: var(--ink-2); border-radius: 7px; padding: 1px 5px; font-size: 13px; line-height: 1.4; cursor: pointer; transition: color .15s ease, border-color .15s ease, background .15s ease; }
+.pc-cover-btn:hover { color: var(--rust); border-color: var(--rust-dim); background: var(--card-line); }
+.pc-lightbox { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 32px; background: rgba(18, 14, 10, .82); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.pc-lightbox-img { display: block; max-width: 100%; max-height: calc(100vh - 96px); object-fit: contain; border-radius: 12px; background: var(--surface); box-shadow: 0 24px 80px rgba(0, 0, 0, .45); }
+.pc-lightbox-close { position: absolute; top: 20px; right: 24px; width: 38px; height: 38px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 50%; background: rgba(18, 14, 10, .5); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+.pc-lightbox-close:hover { background: var(--rust); border-color: var(--rust); }
+.pc-body { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 8px; padding: 18px 22px; }
 .pc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.pc-name { margin: 0; font-size: 17px; font-weight: 800; color: var(--ink); }
+.pc-name { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 17px; font-weight: 800; color: var(--ink); }
+.pc-logo { display: block; flex: none; width: 22px; height: 22px; object-fit: cover; border-radius: 6px; border: 1px solid var(--card-line); }
 /* 状态枚举色彩：--st 变量供首页 wip 标签（.wip-list em）与项目页状态 pill（.pc-status）共用 */
 .st-in-progress { --st: #b0543c; }
 .st-tinkering   { --st: #a07d1f; }
@@ -798,14 +816,18 @@ footer .top-btn svg { width: 13px; height: 13px; }
 [data-theme="dark"] .pc-status,
 [data-theme="dark"] .wip-list em { filter: brightness(1.3); }
 .pc-tagline { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
-/* v3 联邦降级卡片：数据源暂不可用（无 status 的卡片副标题） */
-.pc-tagline.pc-off { color: var(--gold); }
-.pc-desc { margin: 0; font-size: 13px; line-height: 1.7; color: var(--ink-2); }
+.pc-desc { margin: 0; font-size: 13px; line-height: 1.6; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .pc-desc strong.hl, .pc-tagline strong.hl { font-weight: 600; color: var(--rust); }
+.pc-highlights { list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--ink-2); }
+.pc-highlights li { line-height: 1.5; }
 .pc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-.pc-tags span { font-size: 11px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); line-height: 18px; }
-.pc-meta { margin-top: auto; padding-top: 6px; font-size: 11.5px; letter-spacing: .01em; color: var(--ink-2); opacity: .85; }
+.pc-tags > .pc-tag { font-size: 11px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); line-height: 18px; }
+.pc-meta { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; letter-spacing: .01em; color: var(--ink-2); opacity: .85; }
 .pc-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px; font-size: 12.5px; }
 .pc-links a { color: var(--rust); font-weight: 600; text-decoration: none; }
 .pc-links a:hover { text-decoration: underline; }
-.pc-img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; margin: -4px 0 6px; }
+@media (max-width: 600px) {
+  .project-grid { grid-template-columns: 1fr; }
+  .pc-body { padding: 14px 16px; }
+}
+

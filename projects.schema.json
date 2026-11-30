@@ -32,7 +32,8 @@
           "description",
           "status",
           "image",
-          "links"
+          "links",
+          "logo"
         ],
         "properties": {
           "id": {
@@ -143,6 +144,11 @@
             "type": "string",
             "format": "uri",
             "description": "必填。项目 Web 界面截图（web UI screenshot），须公网可直连（浏览器无登录可打开）；优先使用仓库地址（GitHub Pages 路径或 raw.githubusercontent.com）；仓库只读/私有时引用公网可直连的仓库现存素材或图床"
+          },
+          "logo": {
+            "type": "string",
+            "format": "uri",
+            "description": "必填。项目 logo / 图标（正方形优先，公网可直连，优先仓库地址）；渲染在项目名前的 22px 圆角小图，缺失时回退分类 emoji"
           },
           "highlights": {
             "type": "array",

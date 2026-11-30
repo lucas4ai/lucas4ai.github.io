@@ -135,7 +135,7 @@ curl https://yjmm10.github.io/academic-skill-nav/project.json  # 某个项目自
 > - **`wip`** —— 首页「在搞的项目」轻量条目（name + tagline + status），正在折腾的事；
 > - **`sources` + `local`** —— 项目页正式卡片数据：`sources` 运行时联邦拉取 5 个站点仓库（academic-skill-nav、xhs-trends、lusca-skill、tech-digest、MediaSync），`local` 内联代管 1 个（csdn-anno，仓库 archived 只读）。
 
-**project.json 字段**（project.schema.json 契约，各项目仓库自持；`local` 代管条目同构。必填：`id` / `name` / `tagline` / `description` / `status` / `image` / `links`，其余可选；双语字段 en/zh 双全）：
+**project.json 字段**（project.schema.json 契约，各项目仓库自持；`local` 代管条目同构。必填：`id` / `name` / `tagline` / `description` / `status` / `image` / `links` / `logo`，其余可选；双语字段 en/zh 双全）：
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
@@ -143,14 +143,17 @@ curl https://yjmm10.github.io/academic-skill-nav/project.json  # 某个项目自
 | `name` / `tagline` | `{en, zh}` | 项目名 / 一句话简介（卡片标题/副标题）；必填，en/zh 双全 |
 | `description` | `{en, zh}` | 正式说明（**必填**，卡片正文）；支持 `**关键词**` 加粗强调语法 |
 | `status` | enum | `in-progress` 进行中 / `tinkering` 折腾中 / `polishing` 打磨中 / `brewing` 构思中 / `released` 已上线 / `archived` 已归档。**枚举即样式**：砖红 / 金 / 蓝 / 灰 / 绿 / 浅灰 |
-| `category` | `{en, zh}` | 项目分组（网站/数据应用/浏览器扩展/Skill 库…，可选，卡片 meta 行展示） |
+| `category` | `{en, zh}` | 项目分组（网站/数据应用/浏览器扩展/Skill 库…，可选）：既是卡片 meta 行，也是项目页的分组标题 |
 | `tags` | `[{en, zh}]` | 关键词标签行（可选，v2 替代旧 `stack` 字段） |
 | `links` | object | **开放键**（**必填**，至少 1 个键）：已知键 `site` / `github` / `docs` / `rss` / `download` / `blog` 语义化渲染（线上站点/GitHub/文档/RSS/下载/博客），未知键也接受、键名兜底展示，值须为 uri |
 | `launched` | `YYYY-MM` | 上线时间（可选，卡片 meta 行展示；渲染端按 launched 降序排列） |
 | `updated` | `YYYY-MM-DD` | 项目最近更新（可选） |
-| `image` | uri | **必填**。项目 Web 界面截图（web UI screenshot），须公网可直连（浏览器无登录可打开）；优先使用仓库地址（GitHub Pages 路径或 raw.githubusercontent.com）；仓库只读/私有时引用公网可直连的仓库现存素材或图床；卡片顶部渲染缩略图 |
-| `highlights` | `[{en, zh}]` | 亮点列表（可选，预留字段：当前卡片为视觉干净不渲染） |
-| `featured` | boolean | 重点展示标记（可选，渲染端可据此排序或加标识） |
+| `image` | uri | **必填**。项目 Web 界面截图（web UI screenshot），须公网可直连（浏览器无登录可打开）；优先使用仓库地址（GitHub Pages 路径或 raw.githubusercontent.com）；仓库只读/私有时引用公网可直连的仓库现存素材或图床；点击卡片弹出大图 |
+| `logo` | uri | **必填**。项目 logo / 图标（正方形优先，公网可直连，优先仓库地址，建议方形位图或 SVG）；渲染在项目名前的 22px 圆角小图，缺失时回退分类 emoji |
+| `highlights` | `[{en, zh}]` | 亮点列表（可选，渲染为 ⭐ 列表） |
+| `featured` | boolean | 重点展示标记（可选）：卡片加重点描边 + ⭐，组内优先排序 |
+
+**渲染约定（全 schema 驱动）**：卡片按 `name/status → tagline → description → highlights → tags → links → meta` 顺序渲染，每个字段带语义 emoji（🚧🛠️💎☕✅📦 / 💬 / 📝 / ⭐ / 🏷️ / 🌐🐙📚📡⬇️✍️🔗 / 🗂️🚀🔄），emoji 用 `aria-hidden` 不干扰读屏；`logo` 以 22px 小图替代名称前的分类 emoji。**字段无值整块不渲染**，不输出空框；`image` 默认不占布局空间，卡片保持紧凑（说明最多 2 行），**hover / 键盘 focus 时浮出与卡片同宽的 16:9 封面预览层**；点击卡片或 🖼️ 按钮弹出**大图浮层**完整查看截图（`object-fit: contain`），× / Esc / 点背景关闭，无缩放拖拽手势，触屏设备用标题旁的 🖼️ 图标提示；没有 `image` 的项目不显示预览层。项目页按 `category` 分组，组内 `featured` 优先、`launched` 降序，组间按各组最新 `launched` 降序，无分类归入最后的 `Other` 组；嵌入组件 `embed-projects.js` 同样分组，`data-count` 先取前 N 条再分组。
 
 **图片也走 JSON 引用**：头像 `avatar` / 备用头像 `avatar_alt` / 微信码 `links.wechat_qr` / 赞赏码 `links.reward_qr` 均在 `profile.json` 中维护，页面加载时自动同步这些图片地址；项目封面用 `project.json`（project.schema.json 契约）的 `image` 字段。
 
@@ -158,7 +161,7 @@ curl https://yjmm10.github.io/academic-skill-nav/project.json  # 某个项目自
 
 想让自己的项目出现在主页项目标签页，按下面三步走——主页侧唯一维护点就是 `projects.json` 的 `sources` 里登记的那一行：
 
-1. **放数据文件**：在自己项目仓库的 GitHub Pages 产物根放置 `project.json`，`$schema` 指向 `https://yjmm10.github.io/project.schema.json`，字段见契约（必填 `id` / `name` / `tagline` / `description` / `status` / `image` / `links`，其余可选；`image` 请提供项目 **Web 界面截图**，公网可直连、优先仓库地址）。内容以项目仓库为唯一维护方，主页不代改。
+1. **放数据文件**：在自己项目仓库的 GitHub Pages 产物根放置 `project.json`，`$schema` 指向 `https://yjmm10.github.io/project.schema.json`，字段见契约（必填 `id` / `name` / `tagline` / `description` / `status` / `image` / `links` / `logo`，其余可选；`image` 请提供项目 **Web 界面截图**、`logo` 提供正方形图标，均公网可直连、优先仓库地址）。内容以项目仓库为唯一维护方，主页不代改。
 2. **登记一行清单**：向主页仓库 `projects.json` 的 `sources` 数组提一行 `{ "id", "src", "homepage" }`（`src` = 你的 `project.json` 绝对地址，`homepage` = 站点首页）。页面运行时逐个拉取渲染；单个数据源拉取失败只降级该卡（名称显示 `id`、链接指向 `homepage`、副标题「数据源暂不可用」），不影响其他卡片。
 3. **例外规则（local 代管）**：仓库已 archived / 私有 / 无公开 Pages 产物、无法自持 `project.json` 的项目，由主页 `projects.json` 的 `local` 数组内联完整条目代管（当前唯一：`csdn-anno`，仓库 archived 只读；无法新增 UI 截图，`image` 用现存 logo 顶位）。若项目日后恢复自持能力，从 `local` 摘出、走 ①② 流程即可。
 
@@ -193,7 +196,9 @@ curl https://yjmm10.github.io/academic-skill-nav/project.json   # 自持数据�
 
 ### 本站自身的渲染约定
 
-本站首页与项目页同样从这两份 JSON 渲染（`index.html` 渲染擅长领域/个人想法/在搞的项目与理念句；`projects.html` 渲染项目卡片网格——v3 起卡片数据 = `sources` 运行时联邦拉取 + `local` 内联代管，全部数据源就绪后一次性渲染）；页面内的静态 HTML 仅作为无 JS 环境的回退。**改项目内容 = 改对应项目仓库的 `project.json`，页面自动更新。**
+本站首页与项目页同样从这两份 JSON 渲染（`index.html` 渲染擅长领域/个人想法/在搞的项目与理念句；`projects.html` 渲染按 `category` 分组的项目卡片网格——v3 起卡片数据 = `sources` 运行时联邦拉取 + `local` 内联代管，全部数据源就绪后一次性渲染）；页面内的静态 HTML 仅作为无 JS 环境的回退。**改项目内容 = 改对应项目仓库的 `project.json`，页面自动更新。**
+
+**回归测试**：`node --test tests/*.test.mjs`（在 Node 18+ 下运行，覆盖全字段/缺值/分组/降级卡片/封面通栏/嵌入组件）。
 
 ### 维护约定
 

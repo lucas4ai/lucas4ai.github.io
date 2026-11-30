@@ -43,6 +43,7 @@
           github: "https://github.com/yjmm10/academic-skill-nav"
         },
         launched: "2026-11",
+        logo: "https://yjmm10.github.io/academic-skill-nav/assets/favicon.svg",
         image: "https://yjmm10.github.io/academic-skill-nav/assets/cover.png"
       },
       {
@@ -62,6 +63,7 @@
           github: "https://github.com/yjmm10/xhs-trends"
         },
         launched: "2026-11",
+        logo: "https://raw.githubusercontent.com/yjmm10/xhs-trends/main/assets/logo.svg",
         image: "https://raw.githubusercontent.com/yjmm10/xhs-trends/main/assets/cover.png"
       },
       {
@@ -81,6 +83,7 @@
           github: "https://github.com/yjmm10/lusca-skill"
         },
         launched: "2026-07",
+        logo: "https://yjmm10.github.io/lusca-skill/assets/logo.svg",
         image: "https://yjmm10.github.io/lusca-skill/assets/cover.png"
       },
       {
@@ -100,6 +103,7 @@
           github: "https://github.com/yjmm10/csdn-anno"
         },
         launched: "2026-07",
+        logo: "https://raw.githubusercontent.com/yjmm10/csdn-anno/main/site/assets/logo-300x300.png",
         image: "https://raw.githubusercontent.com/yjmm10/csdn-anno/main/site/assets/logo-440x280.png"
       },
       {
@@ -121,6 +125,7 @@
           rss: "https://yjmm10.github.io/tech-digest/feed.xml"
         },
         launched: "2026-04",
+        logo: "https://yjmm10.github.io/tech-digest/favicon.svg",
         image: "https://yjmm10.github.io/tech-digest/assets/cover.png"
       },
       {
@@ -141,6 +146,7 @@
           download: "https://github.com/yjmm10/MediaSync/releases"
         },
         launched: "2021-05",
+        logo: "https://yjmm10.github.io/MediaSync/assets/logo.png",
         image: "https://yjmm10.github.io/MediaSync/assets/cover.png"
       }
     ],
@@ -170,21 +176,58 @@
     });
   }
 
-  /* links 已知键：语义化标签（[en, zh]）+ 固定顺序；未知键接受、键名兜底展示（schema v2 开放键） */
-  var LINK_LABELS = {
-    site: ["Site", "线上站点"],
-    github: ["GitHub", "GitHub"],
-    docs: ["Docs", "文档"],
-    rss: ["RSS", "RSS"],
-    download: ["Download", "下载"],
-    blog: ["Blog", "博客"]
+  /* 全字段呈现规则：link 开放键含 emoji，未知键键名兜底 🔗 */
+  var LINK_META = {
+    site: ["Site", "线上站点", "🌐"],
+    github: ["GitHub", "GitHub", "🐙"],
+    docs: ["Docs", "文档", "📚"],
+    rss: ["RSS", "RSS", "📡"],
+    download: ["Download", "下载", "⬇️"],
+    blog: ["Blog", "博客", "✍️"]
   };
   var LINK_ORDER = ["site", "github", "docs", "rss", "download", "blog"];
+  var STATUS_EMOJI = { "in-progress": "🚧", tinkering: "🛠️", polishing: "💎", brewing: "☕", released: "✅", archived: "📦" };
+  var CAT_EMOJI = { Website: "🌐", "Data App": "📊", "Skill Library": "🧠", "Browser Extension": "🧩" };
+  function ic(e) { return '<span aria-hidden="true">' + e + "</span>"; }
+  function catOf(p) {
+    var c = p.category || {};
+    var en = c.en || c.zh || "Other", zh = c.zh || c.en || "其他";
+    return { key: en, en: en, zh: zh, emoji: CAT_EMOJI[en] || "🗂️" };
+  }
   /* 排序：launched 降序（新→旧）；缺 launched 的排最后、保持原有顺序 */
   function byLaunched(a, b) {
     var la = a.launched || "", lb = b.launched || "";
     if (la && lb) return lb < la ? -1 : lb > la ? 1 : 0;
     return la ? -1 : (lb ? 1 : 0);
+  }
+  function groupList(list) {
+    var groups = [], map = {};
+    list.forEach(function (p) {
+      var c = catOf(p);
+      if (!map[c.key]) { map[c.key] = { key: c.key, en: c.en, zh: c.zh, emoji: c.emoji, items: [] }; groups.push(map[c.key]); }
+      map[c.key].items.push(p);
+    });
+    groups.forEach(function (g) { g.items.sort(function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0); }); });
+    return groups;
+  }
+
+  /* 点击卡片 / 🖼️ 按钮弹出大图；× / Esc / 点背景关闭，无需缩放拖拽 */
+  function bindLightbox(shadow) {
+    if (shadow.__lightboxBound) return;
+    shadow.__lightboxBound = true;
+    var lb = shadow.querySelector(".ep-lightbox"); if (!lb) return;
+    var img = lb.querySelector(".ep-lightbox-img");
+    function open(src) { if (!img || !src) return; img.src = src; lb.hidden = false; }
+    function close() { lb.hidden = true; if (img) img.src = ""; }
+    shadow.addEventListener("click", function (e) {
+      var btn = e.target.closest && e.target.closest(".ep-cover-btn");
+      if (btn) { e.preventDefault(); open(btn.getAttribute("data-image")); return; }
+      if (e.target === lb || (e.target.closest && e.target.closest(".ep-lightbox-close"))) { close(); return; }
+      if (e.target.closest && e.target.closest("a")) return;
+      var card = e.target.closest && e.target.closest(".ep-card");
+      if (card) open(card.getAttribute("data-image"));
+    });
+    if (document.addEventListener) document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   }
 
   function render(host, data) {
@@ -196,49 +239,69 @@
     var ink = d ? "#ede6da" : "#2b2620";
     var sub = d ? "#a89f90" : "#6f675c";
     var line = d ? "#3a332b" : "#e7ded0";
+    var em = d ? "#d97b4f" : "#b0543c";
     var list = (data.projects || []).slice().sort(byLaunched);
     var shown = maxCount > 0 ? list.slice(0, maxCount) : list;
 
-    var cards = shown.map(function (p) {
+    function card(p) {
       var st = STATUS[p.status] || { en: p.status, zh: p.status, color: "#6f675c" };
       var c = st.color;
-      var off = !p.status; /* v3 联邦降级卡片：无 status，副标题显示「数据源暂不可用」 */
-      var em = d ? "#d97b4f" : "#b0543c";
-      /* description 支持 **关键词** 强调语法（与站内 projects 页一致） */
       var rich = function (s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<b style="color:' + em + ';font-weight:600">$1</b>'); };
-      var tags = (p.tags || []).map(function (s) {
-        return '<span style="font-size:11px;padding:2px 9px;border-radius:999px;border:1px solid ' + line + ';color:' + sub + ';line-height:18px">' + esc(t(s)) + "</span>";
-      }).join("");
+      var tags = (p.tags || []).map(function (s) { return '<span class="ep-tag">' + ic("🏷️") + esc(t(s)) + "</span>"; }).join("");
       var Lo = p.links || {};
       var keys = Object.keys(Lo).filter(function (k) { return Lo[k]; }).sort(function (a, b) {
         var ia = LINK_ORDER.indexOf(a), ib = LINK_ORDER.indexOf(b);
         return (ia < 0 ? LINK_ORDER.length : ia) - (ib < 0 ? LINK_ORDER.length : ib);
       });
       var links = keys.map(function (k) {
-        var lbl = LINK_LABELS[k] ? (L === "zh" ? LINK_LABELS[k][1] : LINK_LABELS[k][0]) : k;
-        return '<a href="' + esc(Lo[k]) + '" target="_blank" rel="noopener" style="color:' + c + ';font-weight:600;text-decoration:none">' + esc(lbl) + "</a>";
+        var m = LINK_META[k] || [k, k, "🔗"];
+        return '<a href="' + esc(Lo[k]) + '" target="_blank" rel="noopener" style="color:' + c + '">' + ic(m[2]) + esc(L === "zh" ? m[1] : m[0]) + "</a>";
       }).join("");
       var metaBits = [];
-      if (p.category) metaBits.push(esc(t(p.category)));
-      if (p.launched) metaBits.push(esc(p.launched));
-      var meta = metaBits.length ? '<div style="margin-top:auto;padding-top:10px;font-size:11px;color:' + sub + ';opacity:.85">' + metaBits.join(" · ") + "</div>" : "";
-      return '<div style="display:flex;flex-direction:column;padding:18px 20px;border:1px solid ' + line + ';border-radius:14px;background:' + bg + ';color:' + ink + ';box-shadow:0 8px 24px rgba(0,0,0,.07);max-width:420px">' +
-        (p.image ? '<img src="' + esc(p.image) + '" loading="lazy" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:12px">' : "") +
-        '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">' +
-        '<b style="font-size:16px">' + esc(t(p.name)) + "</b>" +
-        (p.status ? '<span style="flex:none;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid ' + c + '55;background:' + c + '14;color:' + c + ';white-space:nowrap">' + esc(t(st)) + "</span>" : "") +
+      if (p.category) metaBits.push(ic("🗂️") + esc(t(p.category)));
+      if (p.launched) metaBits.push(ic("🚀") + esc(p.launched));
+      if (p.updated) metaBits.push(ic("🔄") + esc(p.updated));
+      var highlights = (p.highlights || []).map(function (h) { return "<li>" + ic("⭐") + esc(t(h)) + "</li>"; }).join("");
+      var coverBtn = p.image ? '<button class="ep-cover-btn" type="button" data-image="' + esc(p.image) + '" aria-label="查看项目截图">🖼️</button>' : "";
+      var dataImg = p.image ? ' data-image="' + esc(p.image) + '"' : "";
+      var logo = p.logo ? '<img class="ep-logo" src="' + esc(p.logo) + '" loading="lazy" alt="">' : ic(catOf(p).emoji);
+      var cls = "ep-card" + (p.featured ? " ep-featured" : "");
+      return '<div class="' + cls + '"' + dataImg + '>' +
+        '<div class="ep-body"><div class="ep-head"><b>' + logo + esc(t(p.name)) + "</b>" +
+        coverBtn + (p.featured ? ic("⭐") : "") + (p.degraded ? ic("⚠️") : "") +
+        (p.status ? '<span class="ep-status" style="color:' + c + ';border-color:' + c + '55;background:' + c + '14">' + ic(STATUS_EMOJI[p.status] || "📌") + esc(t(st)) + "</span>" : "") +
         "</div>" +
-        '<p style="margin:8px 0 0;font-size:13px;line-height:1.6;color:' + (off ? (d ? "#e3b25e" : "#a07d1f") : sub) + '">' + esc(t(p.tagline)) + "</p>" +
-        (p.description ? '<p style="margin:8px 0 0;font-size:12.5px;line-height:1.65;color:' + sub + '">' + rich(t(p.description)) + "</p>" : "") +
-        (tags ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">' + tags + "</div>" : "") +
-        (links ? '<div style="display:flex;gap:14px;margin-top:12px;font-size:12.5px">' + links + "</div>" : "") +
-        meta +
-        "</div>";
+        (p.tagline ? '<p class="ep-tagline">' + ic("💬") + esc(t(p.tagline)) + "</p>" : "") +
+        (p.description ? '<p class="ep-desc">' + ic("📝") + rich(t(p.description)) + "</p>" : "") +
+        (highlights ? '<ul class="ep-highlights">' + highlights + "</ul>" : "") +
+        (tags ? '<div class="ep-tags">' + tags + "</div>" : "") +
+        (links ? '<div class="ep-links">' + links + "</div>" : "") +
+        (metaBits.length ? '<div class="ep-meta">' + metaBits.join(" · ") + "</div>" : "") +
+        "</div></div>";
+    }
+
+    var groups = groupList(shown).map(function (g) {
+      return '<section class="ep-group" data-category="' + esc(g.key) + '"><div class="ep-gtitle">' +
+        ic(g.emoji) + esc(L === "zh" ? g.zh : g.en) + '<span class="ep-count">' + g.items.length + "</span></div>" +
+        '<div class="ep-cards">' + g.items.map(card).join("") + "</div></section>";
     }).join("");
 
     shadow.innerHTML =
-      '<style>:host{all:initial;display:block;max-width:100%}*,*::before,*::after{box-sizing:border-box}.wrap{display:flex;flex-direction:column;gap:12px}</style>' +
-      '<div class="wrap">' + cards + "</div>";
+      '<style>:host{all:initial;display:block;max-width:100%}*,*::before,*::after{box-sizing:border-box}' +
+      '.wrap{display:flex;flex-direction:column;gap:20px}.ep-group{display:flex;flex-direction:column;gap:10px}' +
+      '.ep-gtitle{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:' + ink + ';border-bottom:1px solid ' + line + ';padding-bottom:6px}.ep-count{font-size:11px;color:' + sub + ';border:1px solid ' + line + ';border-radius:999px;padding:0 7px}' +
+      '.ep-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}' +
+      '.ep-card{position:relative;display:flex;flex-direction:column;overflow:visible;border:1px solid ' + line + ';border-radius:14px;background:' + bg + ';color:' + ink + ';box-shadow:0 8px 24px rgba(0,0,0,.07)}.ep-featured{border-color:' + em + '55}' +
+      '.ep-cover-btn{flex:none;appearance:none;border:1px solid ' + line + ';background:transparent;color:' + sub + ';border-radius:7px;padding:1px 5px;font-size:12px;cursor:pointer}.ep-cover-btn:hover{color:' + em + ';border-color:' + em + '55}' +
+      '.ep-lightbox[hidden]{display:none}.ep-lightbox{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:28px;background:rgba(18,14,10,.85)}.ep-lightbox-img{display:block;max-width:100%;max-height:calc(100vh - 90px);object-fit:contain;border-radius:10px;background:' + bg + ';box-shadow:0 20px 70px rgba(0,0,0,.5)}.ep-lightbox-close{position:absolute;top:18px;right:22px;width:36px;height:36px;border:1px solid rgba(255,255,255,.4);border-radius:50%;background:rgba(18,14,10,.5);color:#fff;font-size:21px;cursor:pointer}' +
+      '.ep-body{display:flex;flex:1;min-width:0;flex-direction:column;gap:8px;padding:16px 18px}.ep-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.ep-head b{display:flex;align-items:center;gap:6px;font-size:16px}.ep-logo{display:block;flex:none;width:22px;height:22px;object-fit:cover;border-radius:6px}' +
+      '.ep-status{flex:none;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid;white-space:nowrap}' +
+      '.ep-tagline,.ep-desc{margin:0;font-size:12.5px;line-height:1.6;color:' + sub + '}.ep-highlights{margin:0;padding-left:0;list-style:none;font-size:12px;color:' + sub + '}' +
+      '.ep-tags{display:flex;flex-wrap:wrap;gap:6px}.ep-tag{font-size:11px;padding:2px 9px;border-radius:999px;border:1px solid ' + line + ';color:' + sub + ';line-height:18px}' +
+      '.ep-links{display:flex;flex-wrap:wrap;gap:12px;font-size:12px}.ep-links a{font-weight:600;text-decoration:none}.ep-links a:hover{text-decoration:underline}.ep-meta{margin-top:auto;padding-top:8px;font-size:11px;color:' + sub + ';opacity:.85}</style>' +
+      '<div class="wrap">' + groups + '</div>' +
+      '<div class="ep-lightbox" hidden><img class="ep-lightbox-img" src="" alt="项目截图"><button class="ep-lightbox-close" type="button" aria-label="关闭截图预览">×</button></div>';
+    bindLightbox(shadow);
   }
 
   function pickHost() {
