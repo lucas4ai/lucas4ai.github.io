@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t})();</script>
 <script>(function(){var l;try{l=localStorage.getItem("lang")}catch(e){}if(l!=="zh"&&l!=="en")l="en";document.documentElement.dataset.lang=l})();</script>
-<link rel="stylesheet" href="assets/style.css?v=41">
+<link rel="stylesheet" href="assets/style.css?v=42">
 </head>
 <body>
 
@@ -77,25 +77,40 @@
 <script>
 (function(){
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function hl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong class="hl">$1</strong>')}
   function bi(o){o=o||{};return '<span class="en">'+esc(o.en)+'</span><span class="zh">'+esc(o.zh)+"</span>"}
+  function bih(o){o=o||{};return '<span class="en">'+hl(o.en)+'</span><span class="zh">'+hl(o.zh)+"</span>"}
   var STATUS={"in-progress":{en:"In progress",zh:"进行中"},"tinkering":{en:"Tinkering",zh:"折腾中"},"polishing":{en:"Polishing",zh:"打磨中"},"brewing":{en:"Brewing",zh:"构思中"},"released":{en:"Released",zh:"已上线"},"archived":{en:"Archived",zh:"已归档"}};
+  /* links 开放键（schema v2）：已知键语义化标签并按固定顺序渲染，未知键接受、键名兜底展示 */
+  var LINKS={site:{en:"Site",zh:"线上站点"},github:{en:"GitHub",zh:"GitHub"},docs:{en:"Docs",zh:"文档"},rss:{en:"RSS",zh:"RSS"},download:{en:"Download",zh:"下载"},blog:{en:"Blog",zh:"博客"}};
+  var LINK_ORDER=["site","github","docs","rss","download","blog"];
+  /* 排序：launched 降序（新→旧）；缺 launched 的排最后、保持原有顺序 */
+  function byLaunched(a,b){var la=a.launched||"",lb=b.launched||"";if(la&&lb)return lb<la?-1:lb>la?1:0;return la?-1:(lb?1:0)}
   var grid=document.getElementById("projectGrid");
   var empty=document.querySelector(".empty");
   function showEmpty(){if(grid)grid.hidden=true;if(empty)empty.hidden=false}
   fetch("projects.json",{credentials:"omit"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
-    var list=(d&&d.projects)||[];
+    var list=((d&&d.projects)||[]).slice().sort(byLaunched);
     if(!grid||!list.length){showEmpty();return}
     grid.innerHTML=list.map(function(p){
       var st=STATUS[p.status]||{en:p.status,zh:p.status};
-      var L=p.links||{},links="";
-      if(L.homepage)links+='<a href="'+esc(L.homepage)+'" target="_blank" rel="noopener">'+bi({en:"Visit",zh:"访问"})+"</a>";
-      if(L.github)links+='<a href="'+esc(L.github)+'" target="_blank" rel="noopener">GitHub</a>';
-      if(L.docs)links+='<a href="'+esc(L.docs)+'" target="_blank" rel="noopener">'+bi({en:"Docs",zh:"文档"})+"</a>";
+      var L=p.links||{};
+      var keys=Object.keys(L).filter(function(k){return L[k]}).sort(function(a,b){var ia=LINK_ORDER.indexOf(a),ib=LINK_ORDER.indexOf(b);return (ia<0?LINK_ORDER.length:ia)-(ib<0?LINK_ORDER.length:ib)});
+      var links=keys.map(function(k){return '<a href="'+esc(L[k])+'" target="_blank" rel="noopener">'+bi(LINKS[k]||{en:k,zh:k})+"</a>"}).join("");
+      var meta="";
+      if(p.category||p.launched){
+        var parts=[];
+        if(p.category)parts.push(bi(p.category));
+        if(p.launched)parts.push(esc(p.launched));
+        meta='<div class="pc-meta">'+parts.join('<span aria-hidden="true"> · </span>')+"</div>";
+      }
       return '<article class="project-card">'+((p.image)?'<img class="pc-img" src="'+esc(p.image)+'" loading="lazy" decoding="async" alt="">':"")
         +'<div class="pc-head"><h3 class="pc-name">'+bi(p.name)+'</h3><span class="pc-status st-'+esc(p.status||"brewing")+'">'+bi(st)+"</span></div>"
-        +'<p class="pc-tagline">'+bi(p.tagline||p.description||{})+"</p>"
-        +((p.stack&&p.stack.length)?'<div class="pc-stack">'+p.stack.map(function(s){return "<span>"+bi(s)+"</span>"}).join("")+"</div>":"")
+        +'<p class="pc-tagline">'+bi(p.tagline||{})+"</p>"
+        +(p.description?'<p class="pc-desc">'+bih(p.description)+"</p>":"")
+        +((p.tags&&p.tags.length)?'<div class="pc-tags">'+p.tags.map(function(s){return "<span>"+bi(s)+"</span>"}).join("")+"</div>":"")
         +(links?'<div class="pc-links">'+links+"</div>":"")
+        +meta
         +"</article>";
     }).join("");
     grid.hidden=false;if(empty)empty.hidden=true;

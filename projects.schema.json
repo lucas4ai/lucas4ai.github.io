@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://yjmm10.github.io/projects.schema.json",
   "title": "Lucas Projects",
-  "description": "yjmm10.github.io 项目数据接口。status 为固定枚举，渲染端按枚举套用固定样式：in-progress=砖红 / tinkering=金 / polishing=蓝 / brewing=灰 / released=绿 / archived=浅灰。所有文案字段为 {en, zh} 双语对象。",
+  "description": "yjmm10.github.io 项目数据接口（schema v2）。status 为固定枚举，渲染端按枚举套用固定样式：in-progress=砖红 / tinkering=金 / polishing=蓝 / brewing=灰 / released=绿 / archived=浅灰。所有文案字段为 {en, zh} 双语对象。",
   "type": "object",
   "required": [
     "projects",
@@ -14,7 +14,7 @@
     },
     "version": {
       "type": "number",
-      "description": "数据结构版本号"
+      "description": "数据结构版本号（当前：2）"
     },
     "updated": {
       "type": "string",
@@ -34,12 +34,8 @@
         "properties": {
           "id": {
             "type": "string",
+            "pattern": "^[a-z0-9-]+$",
             "description": "项目唯一标识（小写字母/数字/连字符）"
-          },
-          "image": {
-            "type": "string",
-            "format": "uri",
-            "description": "项目封面/配图（可选，卡片顶部渲染缩略图）"
           },
           "name": {
             "type": "object",
@@ -75,7 +71,7 @@
                 "type": "string"
               }
             },
-            "description": "详细描述（可选，卡片展开/详情页用）"
+            "description": "正式说明（可选）：项目标签页卡片上的完整介绍，支持 **关键词** 强调语法（渲染方式与首页 thoughts 一致）"
           },
           "status": {
             "type": "string",
@@ -89,7 +85,19 @@
             ],
             "description": "固定状态枚举，UI 据此套用固定颜色样式"
           },
-          "stack": {
+          "category": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "type": "string"
+              },
+              "zh": {
+                "type": "string"
+              }
+            },
+            "description": "项目分组（可选，如 网站/数据应用/浏览器扩展/Skill 库；卡片 meta 行展示）"
+          },
+          "tags": {
             "type": "array",
             "items": {
               "type": "object",
@@ -102,29 +110,49 @@
                 }
               }
             },
-            "description": "技术栈/关键词标签（卡片小标签行，可选）"
+            "description": "关键词标签行（可选，替代 v1 的 stack 字段）"
           },
           "links": {
             "type": "object",
-            "properties": {
-              "homepage": {
-                "type": "string",
-                "format": "uri"
-              },
-              "github": {
-                "type": "string",
-                "format": "uri"
-              },
-              "docs": {
-                "type": "string",
-                "format": "uri"
+            "additionalProperties": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "项目链接（可选，开放键）：已知键 site/github/docs/rss/download/blog 语义化渲染（线上站点/GitHub/文档/RSS/下载/博客）；未知键也接受，键名兜底展示，值必须为 uri"
+          },
+          "launched": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$",
+            "description": "上线时间（YYYY-MM，卡片 meta 行展示）"
+          },
+          "updated": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "项目最近更新（YYYY-MM-DD）"
+          },
+          "image": {
+            "type": "string",
+            "format": "uri",
+            "description": "项目封面/配图（可选，卡片顶部渲染缩略图）"
+          },
+          "highlights": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "en": {
+                  "type": "string"
+                },
+                "zh": {
+                  "type": "string"
+                }
               }
             },
-            "description": "项目链接（可选，有才渲染链接行）"
+            "description": "亮点列表（可选，预留字段）"
           },
           "featured": {
             "type": "boolean",
-            "description": "是否重点展示（首页「在搞的项目」只取 featured）"
+            "description": "是否重点展示（可选，渲染端可据此排序或加标识）"
           }
         }
       }

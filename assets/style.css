@@ -798,8 +798,11 @@ footer .top-btn svg { width: 13px; height: 13px; }
 [data-theme="dark"] .pc-status,
 [data-theme="dark"] .wip-list em { filter: brightness(1.3); }
 .pc-tagline { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
-.pc-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-.pc-stack span { font-size: 11px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); line-height: 18px; }
+.pc-desc { margin: 0; font-size: 13px; line-height: 1.7; color: var(--ink-2); }
+.pc-desc strong.hl, .pc-tagline strong.hl { font-weight: 600; color: var(--rust); }
+.pc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.pc-tags span { font-size: 11px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); line-height: 18px; }
+.pc-meta { margin-top: auto; padding-top: 6px; font-size: 11.5px; letter-spacing: .01em; color: var(--ink-2); opacity: .85; }
 .pc-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px; font-size: 12.5px; }
 .pc-links a { color: var(--rust); font-weight: 600; text-decoration: none; }
 .pc-links a:hover { text-decoration: underline; }

@@ -8,7 +8,7 @@ Lucas（独立开发者）的个人主页，GitHub Pages 部署后访问：<http
 
 ```
 ├── index.html        # 首页：个人简介、我的一些认识、联系与赞赏
-├── projects.html     # 项目标签页：项目列表（上线后在此添加）
+├── projects.html     # 项目标签页：项目卡片网格（数据源 projects.json）
 ├── 404.html          # GitHub Pages 自定义 404
 ├── robots.txt        # 爬虫规则 + sitemap 声明
 ├── sitemap.xml       # 站点地图
@@ -31,7 +31,7 @@ Lucas（独立开发者）的个人主页，GitHub Pages 部署后访问：<http
 ## 维护
 
 - **改文案**：直接编辑 `index.html` / `projects.html` 里的文字。
-- **加项目**：编辑 `projects.html`，按文件内的注释模板复制一个 `<article class="project">`。
+- **加项目**：编辑 `projects.json` 的 `projects` 数组新增一条（字段见下方接口文档），项目页卡片自动出现；若引用了 `embed-projects.js`，同步更新其内置快照 `SNAPSHOT`。
 - **换图**：替换 `assets/` 下的同名文件；换头像后记得同步更新 `avatar.webp`。
 - **发布**：合并到 `main` 分支并推送，GitHub Pages 自动更新（约 1–2 分钟生效）。本地推送到 GitHub 需要走代理：
 
@@ -83,7 +83,18 @@ import requests
 profile = requests.get("https://yjmm10.github.io/profile.json", timeout=10).json()
 ```
 
+```bash
+curl https://yjmm10.github.io/projects.json
+```
+
+```js
+const { projects } = await fetch("https://yjmm10.github.io/projects.json").then(r => r.json());
+console.log(projects[0].name.zh, projects[0].status, projects[0].links.site);
+```
+
 ### 字段说明
+
+**profile.json 字段**：
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
@@ -96,22 +107,28 @@ profile = requests.get("https://yjmm10.github.io/profile.json", timeout=10).json
 | `skills` | `[{category, items}]` | 分方向的详细技能标签 |
 | `thoughts` | `[{en, zh}]` | 个人想法；支持 `**关键词**` 加粗强调语法 |
 
-**projects.json 字段**（每条项目即一张卡片的完整数据）：
+**projects.json 字段**（v2，每条项目即一张卡片的完整数据）：
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `id` | string | 项目唯一标识 |
+| `id` | string | 项目唯一标识（小写字母/数字/连字符） |
 | `name` / `tagline` | `{en, zh}` | 项目名 / 一句话简介（卡片标题/副标题） |
-| `description` | `{en, zh}` | 详细描述（可选） |
+| `description` | `{en, zh}` | 正式说明（可选，卡片正文）；支持 `**关键词**` 加粗强调语法 |
 | `status` | enum | `in-progress` 进行中 / `tinkering` 折腾中 / `polishing` 打磨中 / `brewing` 构思中 / `released` 已上线 / `archived` 已归档。**枚举即样式**：砖红 / 金 / 蓝 / 灰 / 绿 / 浅灰 |
-| `stack` | `[{en, zh}]` | 技术/关键词标签行（可选） |
-| `links` | object | `homepage` / `github` / `docs`（可选，有才渲染链接行） |
+| `category` | `{en, zh}` | 项目分组（网站/数据应用/浏览器扩展/Skill 库…，可选，卡片 meta 行展示） |
+| `tags` | `[{en, zh}]` | 关键词标签行（可选，v2 替代旧 `stack` 字段） |
+| `links` | object | **开放键**（可选）：已知键 `site` / `github` / `docs` / `rss` / `download` / `blog` 语义化渲染（线上站点/GitHub/文档/RSS/下载/博客），未知键也接受、键名兜底展示，值须为 uri |
+| `launched` | `YYYY-MM` | 上线时间（可选，卡片 meta 行展示；渲染端按 launched 降序排列） |
+| `updated` | `YYYY-MM-DD` | 项目最近更新（可选） |
 | `image` | uri | 项目封面/配图（可选，卡片顶部渲染缩略图） |
-| `featured` | boolean | 首页「在搞的项目」只展示 featured 项目 |
+| `highlights` | `[{en, zh}]` | 亮点列表（可选，预留字段：当前卡片为视觉干净不渲染） |
+| `featured` | boolean | 重点展示标记（可选，渲染端可据此排序或加标识） |
+
+> **v2 变更（2026-11-27）**：`stack` → `tags`；`links.homepage` → `links.site`；`links` 改为开放键（未知键键名兜底展示）；新增 `category` / `launched` / `updated` / `highlights`，`description` 支持 `**强调**`；卡片新增 meta 行（`category · launched`），按 `launched` 降序排列。旧引用方请同步字段名。
 
 > `projects.json` 里两个数组**相互独立**：
 > - **`wip`** —— 首页「在搞的项目」轻量条目（name + tagline + status），正在折腾的事；
-> - **`projects`** —— 项目页正式项目卡片（含 stack/links/image 全字段），当前为空数组（构思中）：项目页显示「陆续上架中」占位，填充后自动出现。
+> - **`projects`** —— 项目页正式项目卡片（含 description/category/tags/links/launched 等全字段），当前已上架 6 个站点项目：academic-skill-nav、xhs-trends、lusca-skill、csdn-anno、tech-digest、MediaSync。
 
 **图片也走 JSON 引用**：头像 `avatar` / 备用头像 `avatar_alt` / 微信码 `links.wechat_qr` / 赞赏码 `links.reward_qr` 均在 `profile.json` 中维护，页面加载时自动同步这些图片地址；项目封面用 `projects.json` 的 `image` 字段。
 | `links` | object | `github` / `email` / `wechat_qr` |
