@@ -1,13 +1,13 @@
 {
-  "$schema": "https://yjmm10.github.io/profile.schema.json",
+  "$schema": "https://lucas4ai.github.io/profile.schema.json",
   "name": "Lucas",
   "handle": "yjmm10",
   "role": {
     "en": "Independent Developer",
     "zh": "独立开发者"
   },
-  "avatar": "https://yjmm10.github.io/assets/avatar.webp",
-  "website": "https://yjmm10.github.io/",
+  "avatar": "https://lucas4ai.github.io/assets/avatar.webp",
+  "website": "https://lucas4ai.github.io/",
   "slogan": {
     "en": "Technology is an extension of thought, not the end in itself.",
     "zh": "技术是思考的延伸，而不是目的本身"
@@ -145,9 +145,9 @@
   "links": {
     "github": "https://github.com/yjmm10",
     "email": "lucas4ai@outlook.com",
-    "wechat_qr": "https://yjmm10.github.io/assets/wechat-qr.png",
-    "reward_qr": "https://yjmm10.github.io/assets/reward-qr.png"
+    "wechat_qr": "https://lucas4ai.github.io/assets/wechat-qr.png",
+    "reward_qr": "https://lucas4ai.github.io/assets/reward-qr.png"
   },
   "updated": "2026-11-20",
-  "avatar_alt": "https://yjmm10.github.io/assets/avatar-alt.webp"
+  "avatar_alt": "https://lucas4ai.github.io/assets/avatar-alt.webp"
 }
