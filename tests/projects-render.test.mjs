@@ -63,7 +63,7 @@ async function render(manifest = { sources: [], local: data.local }) {
 }
 
 const fixtures = [
-  { id: "academic-skill-nav", name: { en: "academic-skill-nav", zh: "学术技能导航站" }, tagline: { en: "Directory", zh: "导航站" }, description: { en: "For **research**", zh: "面向**科研**" }, status: "released", category: { en: "Website", zh: "网站" }, tags: [{ en: "Static", zh: "纯静态" }], links: { site: "https://example.com/a", github: "https://github.com/yjmm10/a" }, launched: "2026-11" },
+  { id: "academic-skill-nav", name: { en: "academic-skill-nav", zh: "学术技能导航站" }, tagline: { en: "Directory", zh: "导航站" }, description: { en: "For **research**", zh: "面向**科研**" }, status: "released", category: { en: "Website", zh: "网站" }, tags: [{ en: "Static", zh: "纯静态" }], links: { site: "https://example.com/a", github: "https://github.com/lucas4ai/a" }, launched: "2026-11" },
   { id: "xhs-trends", name: { en: "xhs-trends", zh: "小红书趋势" }, tagline: { en: "Radar", zh: "数据雷达" }, status: "released", category: { en: "Data App", zh: "数据应用" }, links: { site: "https://example.com/b" }, launched: "2026-11" },
   { id: "lusca-skill", name: { en: "lusca-skill", zh: "Skill 工作区" }, tagline: { en: "Skills", zh: "技能库" }, status: "released", category: { en: "Skill Library", zh: "Skill 库" }, links: { site: "https://example.com/c" }, launched: "2026-07" },
   { id: "csdn-anno", name: { en: "csdn-anno", zh: "专家标注助手" }, tagline: { en: "Annotation", zh: "标注" }, status: "released", category: { en: "Browser Extension", zh: "浏览器扩展" }, links: { site: "https://example.com/d" }, launched: "2026-07" },
