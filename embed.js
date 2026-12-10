@@ -2,13 +2,13 @@
  * Lucas Profile Widget — 单一个人信息源
  * 用法（在任意网站的 HTML 中）：
  *   <div data-lucas-profile></div>
- *   <script src="https://yjmm10.github.io/embed.js"></script>
+ *   <script src="https://lucas4ai.github.io/embed.js"></script>
  * 可选参数（写在 script 标签上）：
  *   data-target="#css选择器"      渲染容器（默认依次取未使用的 [data-lucas-profile]，没有则插到脚本后面）
  *   data-lang="en|zh|auto"       显示语言（默认 auto：跟随浏览器语言）
  *   data-theme="light|dark|auto" 配色（默认 auto：跟随页面 prefers-color-scheme）
  *
- * 数据源：https://yjmm10.github.io/profile.json
+ * 数据源：https://lucas4ai.github.io/profile.json
  * 组件先用内置快照同步渲染（不产生加载跳动），随后拉取最新 profile.json，
  * 若有更新会自动重绘 —— 改信息只需改 profile.json 一处。
  */
@@ -25,8 +25,8 @@
   var SNAPSHOT = {
     name: "Lucas",
     role: { en: "Independent Developer", zh: "独立开发者" },
-    avatar: "https://yjmm10.github.io/assets/avatar.webp",
-    website: "https://yjmm10.github.io/",
+    avatar: "https://lucas4ai.github.io/assets/avatar.webp",
+    website: "https://lucas4ai.github.io/",
     slogan: {
       en: "Technology is an extension of thought, not the end in itself.",
       zh: "技术是思考的延伸，而不是目的本身"
@@ -39,7 +39,7 @@
     links: {
       github: "https://github.com/yjmm10",
       email: "lucas4ai@outlook.com",
-      wechat_qr: "https://yjmm10.github.io/assets/wechat-qr.png"
+      wechat_qr: "https://lucas4ai.github.io/assets/wechat-qr.png"
     },
     updated: "2026-11-20"
   };
