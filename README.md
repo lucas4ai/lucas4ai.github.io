@@ -1,6 +1,6 @@
-# yjmm10.github.io
+# lucas4ai.github.io
 
-Lucas（独立开发者）的个人主页，GitHub Pages 部署后访问：<https://yjmm10.github.io/>
+Lucas（独立开发者）的个人主页，GitHub Pages 部署后访问：<https://lucas4ai.github.io/>
 
 本站是 Lucas 所有项目共用的「关于作者」页面。**纯静态网站**：手写 HTML + CSS，无框架、无构建、无后端。
 
@@ -51,17 +51,17 @@ python -m http.server 4173 --bind 127.0.0.1 --directory .
 
 ## 个人信息开放数据接口（供其他项目引用）
 
-个人资料统一维护在 **`https://yjmm10.github.io/profile.json`**，作为唯一数据源（Single Source of Truth）。其他项目、网站、小程序引用这份数据自行设计样式；信息变更只需修改主页仓库这一处，所有引用方自动同步。
+个人资料统一维护在 **`https://lucas4ai.github.io/profile.json`**，作为唯一数据源（Single Source of Truth）。其他项目、网站、小程序引用这份数据自行设计样式；信息变更只需修改主页仓库这一处，所有引用方自动同步。
 
 ### 接口地址
 
 | 端点 | 说明 |
 | --- | --- |
-| `GET https://yjmm10.github.io/profile.json` | **个人信息**（身份/理念/技能/想法/联系方式） |
-| `GET https://yjmm10.github.io/projects.json` | **项目数据**（卡片字段齐全，可直接渲染卡片） |
-| `GET https://yjmm10.github.io/profile.schema.json` | 个人信息结构定义（JSON Schema） |
-| `GET https://yjmm10.github.io/projects.schema.json` | 项目数据聚合清单结构定义（v3：sources + local + wip；status 为固定枚举，对应固定样式） |
-| `GET https://yjmm10.github.io/project.schema.json` | 单个项目条目契约（各项目仓库在自己 Pages 产物根放的 `project.json` 引用它，主页运行时聚合） |
+| `GET https://lucas4ai.github.io/profile.json` | **个人信息**（身份/理念/技能/想法/联系方式） |
+| `GET https://lucas4ai.github.io/projects.json` | **项目数据**（卡片字段齐全，可直接渲染卡片） |
+| `GET https://lucas4ai.github.io/profile.schema.json` | 个人信息结构定义（JSON Schema） |
+| `GET https://lucas4ai.github.io/projects.schema.json` | 项目数据聚合清单结构定义（v3：sources + local + wip；status 为固定枚举，对应固定样式） |
+| `GET https://lucas4ai.github.io/project.schema.json` | 单个项目条目契约（各项目仓库在自己 Pages 产物根放的 `project.json` 引用它，主页运行时聚合） |
 
 - 返回 `Content-Type: application/json; charset=utf-8`
 - 已开启跨域：`Access-Control-Allow-Origin: *`，任何网站均可直接 fetch
@@ -71,26 +71,26 @@ python -m http.server 4173 --bind 127.0.0.1 --directory .
 ### 快速调用
 
 ```bash
-curl https://yjmm10.github.io/profile.json
+curl https://lucas4ai.github.io/profile.json
 ```
 
 ```js
-const profile = await fetch("https://yjmm10.github.io/profile.json").then(r => r.json());
+const profile = await fetch("https://lucas4ai.github.io/profile.json").then(r => r.json());
 console.log(profile.name, profile.role.zh, profile.links.github);
 ```
 
 ```python
 import requests
-profile = requests.get("https://yjmm10.github.io/profile.json", timeout=10).json()
+profile = requests.get("https://lucas4ai.github.io/profile.json", timeout=10).json()
 ```
 
 ```bash
-curl https://yjmm10.github.io/projects.json
+curl https://lucas4ai.github.io/projects.json
 ```
 
 ```js
 // v3 聚合清单：sources 逐个拉取，local 主页代管
-const m = await fetch("https://yjmm10.github.io/projects.json").then(r => r.json());
+const m = await fetch("https://lucas4ai.github.io/projects.json").then(r => r.json());
 for (const s of m.sources) {
   const p = await fetch(s.src).then(r => r.json()).catch(() => null); // 失败降级：用 s.id + s.homepage
   console.log(p ? p.name.zh : s.id, s.homepage);
@@ -99,7 +99,7 @@ console.log(m.local[0].name.zh, m.local[0].status); // csdn-anno released
 ```
 
 ```bash
-curl https://yjmm10.github.io/academic-skill-nav/project.json  # 某个项目自持的数据文件
+curl https://lucas4ai.github.io/academic-skill-nav/project.json  # 某个项目自持的数据文件
 ```
 
 ### 字段说明
@@ -161,12 +161,12 @@ curl https://yjmm10.github.io/academic-skill-nav/project.json  # 某个项目自
 
 想让自己的项目出现在主页项目标签页，按下面三步走——主页侧唯一维护点就是 `projects.json` 的 `sources` 里登记的那一行：
 
-1. **放数据文件**：在自己项目仓库的 GitHub Pages 产物根放置 `project.json`，`$schema` 指向 `https://yjmm10.github.io/project.schema.json`，字段见契约（必填 `id` / `name` / `tagline` / `description` / `status` / `image` / `links` / `logo`，其余可选；`image` 请提供项目 **Web 界面截图**、`logo` 提供正方形图标，均公网可直连、优先仓库地址）。内容以项目仓库为唯一维护方，主页不代改。
+1. **放数据文件**：在自己项目仓库的 GitHub Pages 产物根放置 `project.json`，`$schema` 指向 `https://lucas4ai.github.io/project.schema.json`，字段见契约（必填 `id` / `name` / `tagline` / `description` / `status` / `image` / `links` / `logo`，其余可选；`image` 请提供项目 **Web 界面截图**、`logo` 提供正方形图标，均公网可直连、优先仓库地址）。内容以项目仓库为唯一维护方，主页不代改。
 2. **登记一行清单**：向主页仓库 `projects.json` 的 `sources` 数组提一行 `{ "id", "src", "homepage" }`（`src` = 你的 `project.json` 绝对地址，`homepage` = 站点首页）。页面运行时逐个拉取渲染；单个数据源拉取失败只降级该卡（名称显示 `id`、链接指向 `homepage`、副标题「数据源暂不可用」），不影响其他卡片。
 3. **例外规则（local 代管）**：仓库已 archived / 私有 / 无公开 Pages 产物、无法自持 `project.json` 的项目，由主页 `projects.json` 的 `local` 数组内联完整条目代管（当前唯一：`csdn-anno`，仓库 archived 只读；无法新增 UI 截图，`image` 用现存 logo 顶位）。若项目日后恢复自持能力，从 `local` 摘出、走 ①② 流程即可。
 
 ```bash
-curl https://yjmm10.github.io/academic-skill-nav/project.json   # 自持数据文件示例
+curl https://lucas4ai.github.io/academic-skill-nav/project.json   # 自持数据文件示例
 ```
 
 | `links` | object | `github` / `email` / `wechat_qr` |
@@ -180,7 +180,7 @@ curl https://yjmm10.github.io/academic-skill-nav/project.json   # 自持数据�
 
 ```html
 <div data-lucas-profile></div>
-<script src="https://yjmm10.github.io/embed.js"></script>
+<script src="https://lucas4ai.github.io/embed.js"></script>
 ```
 
 可选参数（写在 script 标签上）：`data-target="#选择器"`、`data-lang="en|zh|auto"`、`data-theme="light|dark|auto"`。
@@ -189,10 +189,10 @@ curl https://yjmm10.github.io/academic-skill-nav/project.json   # 自持数据�
 
 ```html
 <div data-lucas-projects></div>
-<script src="https://yjmm10.github.io/embed-projects.js" data-count="3"></script>
+<script src="https://lucas4ai.github.io/embed-projects.js" data-count="3"></script>
 ```
 
-额外支持 `data-count` 控制显示条数。示例：`https://yjmm10.github.io/embed-demo.html`。
+额外支持 `data-count` 控制显示条数。示例：`https://lucas4ai.github.io/embed-demo.html`。
 
 ### 本站自身的渲染约定
 
