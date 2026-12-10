@@ -37,7 +37,7 @@
       { en: "UAV Trajectory Optimization", zh: "无人机轨迹优化" }
     ],
     links: {
-      github: "https://github.com/yjmm10",
+      github: "https://github.com/lucas4ai",
       email: "lucas4ai@outlook.com",
       wechat_qr: "https://lucas4ai.github.io/assets/wechat-qr.png"
     },
