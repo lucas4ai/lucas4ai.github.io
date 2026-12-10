@@ -67,7 +67,7 @@
         image: "https://raw.githubusercontent.com/lucas4ai/xhs-trends/main/assets/cover.png"
       },
       {
-        id: "lusca-skill",
+        id: "lucas-skill",
         name: { en: "lucas-skill", zh: "lucas-skill" },
         tagline: { en: "A multi-skill workspace for Claude Code: single source + symlinks, edit once and every copy stays fresh", zh: "Claude Code 多 Skill 工作区：单一源 + symlink，改一处处处最新" },
         description: { en: "Maintains a suite of Claude Code skills through a **single-source + symlink** discovery layer, covering five categories from paper search & deep reading and PDF parsing to tech writing and report-to-blog conversion; ships with its own product website (landing + data + about pages).", zh: "以**单一源 + symlink** 发现层维护多个 Claude Code skill，覆盖论文检索精读、PDF 解析、科技写作、报告博客化等五类；并为其配套产品官网（落地页 + 数据页 + 关于页）。" },
@@ -79,12 +79,12 @@
           { en: "Docs site", zh: "文档站" }
         ],
         links: {
-          site: "https://lucas4ai.github.io/lusca-skill/",
-          github: "https://github.com/lucas4ai/lusca-skill"
+          site: "https://lucas4ai.github.io/lucas-skill/",
+          github: "https://github.com/lucas4ai/lucas-skill"
         },
         launched: "2026-07",
-        logo: "https://lucas4ai.github.io/lusca-skill/assets/logo.svg",
-        image: "https://lucas4ai.github.io/lusca-skill/assets/cover.png"
+        logo: "https://lucas4ai.github.io/lucas-skill/assets/logo.svg",
+        image: "https://lucas4ai.github.io/lucas-skill/assets/cover.png"
       },
       {
         id: "csdn-anno",
@@ -347,7 +347,7 @@
       .then(function (m) {
         var sources = m.sources || [], local = m.local || [];
         /* 全部数据源就绪（含失败降级）后统一聚合排序，有更新才重绘一次 */
-        /* 远端数据源在前、local 殿后：稳定排序下并列 launched 时保持清单登记顺序（与 v2 一致，如 lusca-skill > csdn-anno） */
+        /* 远端数据源在前、local 殿后：稳定排序下并列 launched 时保持清单登记顺序（与 v2 一致，如 lucas-skill > csdn-anno） */
         return Promise.all(sources.map(fetchSource)).then(function (fetched) {
           var data = { projects: fetched.concat(local).slice().sort(byLaunched) };
           if (!same({ projects: data.projects }, { projects: SNAPSHOT.projects })) render(host, data);
