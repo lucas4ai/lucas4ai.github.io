@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://yjmm10.github.io/profile.schema.json",
+  "$id": "https://lucas4ai.github.io/profile.schema.json",
   "title": "Lucas Profile",
-  "description": "yjmm10.github.io 个人信息开放数据接口的数据结构。字段中 {en, zh} 为中英双语对象，引用方可按需取用。",
+  "description": "lucas4ai.github.io 个人信息开放数据接口的数据结构。字段中 {en, zh} 为中英双语对象，引用方可按需取用。",
   "type": "object",
   "required": [
     "name",
