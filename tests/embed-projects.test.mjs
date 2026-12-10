@@ -25,7 +25,7 @@ async function renderWidget(payload = { sources: [], local: fixtures }) {
   };
   const host = { attachShadow: () => shadow, setAttribute() {} };
   const script = {
-    src: "https://yjmm10.github.io/embed-projects.js",
+    src: "https://lucas4ai.github.io/embed-projects.js",
     getAttribute: () => null,
     parentNode: { insertBefore() {} },
     nextSibling: null,
