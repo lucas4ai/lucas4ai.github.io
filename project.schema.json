@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://yjmm10.github.io/project.schema.json",
+  "$id": "https://lucas4ai.github.io/project.schema.json",
   "title": "Lucas Project",
-  "description": "单个项目条目契约，字段与 projects.schema.json 的 projects[] item 完全一致。用途：各项目仓库在自己 GitHub Pages 产物根放置 project.json（以 $schema 指向本契约），主页 yjmm10.github.io 通过其 projects.json 的 sources 清单运行时逐个拉取聚合展示；status 为固定枚举，渲染端按枚举套用固定样式：in-progress=砖红 / tinkering=金 / polishing=蓝 / brewing=灰 / released=绿 / archived=浅灰。所有文案字段为 {en, zh} 双语对象。",
+  "description": "单个项目条目契约，字段与 projects.schema.json 的 projects[] item 完全一致。用途：各项目仓库在自己 GitHub Pages 产物根放置 project.json（以 $schema 指向本契约），主页 lucas4ai.github.io 通过其 projects.json 的 sources 清单运行时逐个拉取聚合展示；status 为固定枚举，渲染端按枚举套用固定样式：in-progress=砖红 / tinkering=金 / polishing=蓝 / brewing=灰 / released=绿 / archived=浅灰。所有文案字段为 {en, zh} 双语对象。",
   "type": "object",
   "required": [
     "id",
@@ -17,7 +17,7 @@
   "properties": {
     "$schema": {
       "type": "string",
-      "description": "指向本契约：https://yjmm10.github.io/project.schema.json"
+      "description": "指向本契约：https://lucas4ai.github.io/project.schema.json"
     },
     "id": {
       "type": "string",
