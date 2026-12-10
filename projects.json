@@ -1,5 +1,5 @@
 {
-  "$schema": "https://yjmm10.github.io/projects.schema.json",
+  "$schema": "https://lucas4ai.github.io/projects.schema.json",
   "version": 3,
   "updated": "2026-11-30",
   "wip": [
@@ -27,28 +27,28 @@
   "sources": [
     {
       "id": "academic-skill-nav",
-      "src": "https://yjmm10.github.io/academic-skill-nav/project.json",
-      "homepage": "https://yjmm10.github.io/academic-skill-nav/"
+      "src": "https://lucas4ai.github.io/academic-skill-nav/project.json",
+      "homepage": "https://lucas4ai.github.io/academic-skill-nav/"
     },
     {
       "id": "xhs-trends",
-      "src": "https://yjmm10.github.io/xhs-trends/project.json",
-      "homepage": "https://yjmm10.github.io/xhs-trends/"
+      "src": "https://lucas4ai.github.io/xhs-trends/project.json",
+      "homepage": "https://lucas4ai.github.io/xhs-trends/"
     },
     {
       "id": "lusca-skill",
-      "src": "https://yjmm10.github.io/lusca-skill/project.json",
-      "homepage": "https://yjmm10.github.io/lusca-skill/"
+      "src": "https://lucas4ai.github.io/lusca-skill/project.json",
+      "homepage": "https://lucas4ai.github.io/lusca-skill/"
     },
     {
       "id": "tech-digest",
-      "src": "https://yjmm10.github.io/tech-digest/project.json",
-      "homepage": "https://yjmm10.github.io/tech-digest/"
+      "src": "https://lucas4ai.github.io/tech-digest/project.json",
+      "homepage": "https://lucas4ai.github.io/tech-digest/"
     },
     {
       "id": "mediasync",
-      "src": "https://yjmm10.github.io/MediaSync/project.json",
-      "homepage": "https://yjmm10.github.io/MediaSync/"
+      "src": "https://lucas4ai.github.io/MediaSync/project.json",
+      "homepage": "https://lucas4ai.github.io/MediaSync/"
     }
   ],
   "local": [
@@ -65,7 +65,7 @@
         { "en": "CSDN", "zh": "CSDN" }
       ],
       "links": {
-        "site": "https://yjmm10.github.io/csdn-anno/",
+        "site": "https://lucas4ai.github.io/csdn-anno/",
         "github": "https://github.com/yjmm10/csdn-anno"
       },
       "launched": "2026-07",
