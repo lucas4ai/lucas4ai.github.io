@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yjmm10.github.io/sitemap.xml
+Sitemap: https://lucas4ai.github.io/sitemap.xml
