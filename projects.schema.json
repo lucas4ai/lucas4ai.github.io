@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://yjmm10.github.io/projects.schema.json",
+  "$id": "https://lucas4ai.github.io/projects.schema.json",
   "title": "Lucas Projects (v3)",
-  "description": "yjmm10.github.io 项目数据聚合清单（v3 联邦架构）：sources 为各项目仓库自持 project.json 的拉取清单（主页唯一维护点，运行时聚合渲染，单源失败降级不阻塞）；local 内联代管无公开 Pages 的项目（如 archived 仓库 csdn-anno）；wip 为首页「在搞的项目」轻量条目，与项目页相互独立。单个项目条目的独立契约见 project.schema.json（local 条目与其同构，含 logo 必填）。status 为固定枚举，渲染端按枚举套用固定样式：in-progress=砖红 / tinkering=金 / polishing=蓝 / brewing=灰 / released=绿 / archived=浅灰。所有文案字段为 {en, zh} 双语对象。",
+  "description": "lucas4ai.github.io 项目数据聚合清单（v3 联邦架构）：sources 为各项目仓库自持 project.json 的拉取清单（主页唯一维护点，运行时聚合渲染，单源失败降级不阻塞）；local 内联代管无公开 Pages 的项目（如 archived 仓库 csdn-anno）；wip 为首页「在搞的项目」轻量条目，与项目页相互独立。单个项目条目的独立契约见 project.schema.json（local 条目与其同构，含 logo 必填）。status 为固定枚举，渲染端按枚举套用固定样式：in-progress=砖红 / tinkering=金 / polishing=蓝 / brewing=灰 / released=绿 / archived=浅灰。所有文案字段为 {en, zh} 双语对象。",
   "type": "object",
   "required": [
     "version",
