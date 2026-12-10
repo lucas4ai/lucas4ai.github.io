@@ -40,7 +40,7 @@
         ],
         links: {
           site: "https://lucas4ai.github.io/academic-skill-nav/",
-          github: "https://github.com/yjmm10/academic-skill-nav"
+          github: "https://github.com/lucas4ai/academic-skill-nav"
         },
         launched: "2026-11",
         logo: "https://lucas4ai.github.io/academic-skill-nav/assets/favicon.svg",
@@ -60,11 +60,11 @@
         ],
         links: {
           site: "https://lucas4ai.github.io/xhs-trends/",
-          github: "https://github.com/yjmm10/xhs-trends"
+          github: "https://github.com/lucas4ai/xhs-trends"
         },
         launched: "2026-11",
-        logo: "https://raw.githubusercontent.com/yjmm10/xhs-trends/main/assets/logo.svg",
-        image: "https://raw.githubusercontent.com/yjmm10/xhs-trends/main/assets/cover.png"
+        logo: "https://raw.githubusercontent.com/lucas4ai/xhs-trends/main/assets/logo.svg",
+        image: "https://raw.githubusercontent.com/lucas4ai/xhs-trends/main/assets/cover.png"
       },
       {
         id: "lusca-skill",
@@ -80,7 +80,7 @@
         ],
         links: {
           site: "https://lucas4ai.github.io/lusca-skill/",
-          github: "https://github.com/yjmm10/lusca-skill"
+          github: "https://github.com/lucas4ai/lusca-skill"
         },
         launched: "2026-07",
         logo: "https://lucas4ai.github.io/lusca-skill/assets/logo.svg",
@@ -100,11 +100,11 @@
         ],
         links: {
           site: "https://lucas4ai.github.io/csdn-anno/",
-          github: "https://github.com/yjmm10/csdn-anno"
+          github: "https://github.com/lucas4ai/csdn-anno"
         },
         launched: "2026-07",
-        logo: "https://raw.githubusercontent.com/yjmm10/csdn-anno/main/site/assets/logo-300x300.png",
-        image: "https://raw.githubusercontent.com/yjmm10/csdn-anno/main/site/assets/logo-440x280.png"
+        logo: "https://raw.githubusercontent.com/lucas4ai/csdn-anno/main/site/assets/logo-300x300.png",
+        image: "https://raw.githubusercontent.com/lucas4ai/csdn-anno/main/site/assets/logo-440x280.png"
       },
       {
         id: "tech-digest",
@@ -121,7 +121,7 @@
         ],
         links: {
           site: "https://lucas4ai.github.io/tech-digest/",
-          github: "https://github.com/yjmm10/tech-digest",
+          github: "https://github.com/lucas4ai/tech-digest",
           rss: "https://lucas4ai.github.io/tech-digest/feed.xml"
         },
         launched: "2026-04",
@@ -142,8 +142,8 @@
         ],
         links: {
           site: "https://lucas4ai.github.io/MediaSync/",
-          github: "https://github.com/yjmm10/MediaSync",
-          download: "https://github.com/yjmm10/MediaSync/releases"
+          github: "https://github.com/lucas4ai/MediaSync",
+          download: "https://github.com/lucas4ai/MediaSync/releases"
         },
         launched: "2021-05",
         logo: "https://lucas4ai.github.io/MediaSync/assets/logo.png",
