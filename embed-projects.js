@@ -2,13 +2,13 @@
  * Lucas Projects Widget — 项目卡片嵌入组件
  * 用法（在任意网站的 HTML 中）：
  *   <div data-lucas-projects></div>
- *   <script src="https://yjmm10.github.io/embed-projects.js"></script>
+ *   <script src="https://lucas4ai.github.io/embed-projects.js"></script>
  * 可选参数（写在 script 标签上）：
  *   data-target="#css选择器"      渲染容器（默认依次取未使用的 [data-lucas-projects]）
  *   data-lang="en|zh|auto"       显示语言（默认 auto：跟随浏览器语言）
  *   data-theme="light|dark|auto" 配色（默认 auto：跟随系统）
  *   data-count="4"               最多显示几条（默认全部）
- * 数据源：https://yjmm10.github.io/projects.json（v3 聚合清单：sources 逐个运行时拉取各项目仓库的 project.json，
+ * 数据源：https://lucas4ai.github.io/projects.json（v3 聚合清单：sources 逐个运行时拉取各项目仓库的 project.json，
  *   local 内联直出；单个数据源失败时降级为 id+homepage 卡片，不阻塞其他卡片）
  * 组件先用内置快照同步渲染（无加载跳动），随后拉取聚合结果（全部数据源就绪后），有更新才重绘一次。
  */
@@ -39,12 +39,12 @@
           { en: "Pure static", zh: "纯静态" }
         ],
         links: {
-          site: "https://yjmm10.github.io/academic-skill-nav/",
+          site: "https://lucas4ai.github.io/academic-skill-nav/",
           github: "https://github.com/yjmm10/academic-skill-nav"
         },
         launched: "2026-11",
-        logo: "https://yjmm10.github.io/academic-skill-nav/assets/favicon.svg",
-        image: "https://yjmm10.github.io/academic-skill-nav/assets/cover.png"
+        logo: "https://lucas4ai.github.io/academic-skill-nav/assets/favicon.svg",
+        image: "https://lucas4ai.github.io/academic-skill-nav/assets/cover.png"
       },
       {
         id: "xhs-trends",
@@ -59,7 +59,7 @@
           { en: "Automated collection", zh: "自动化采集" }
         ],
         links: {
-          site: "https://yjmm10.github.io/xhs-trends/",
+          site: "https://lucas4ai.github.io/xhs-trends/",
           github: "https://github.com/yjmm10/xhs-trends"
         },
         launched: "2026-11",
@@ -79,12 +79,12 @@
           { en: "Docs site", zh: "文档站" }
         ],
         links: {
-          site: "https://yjmm10.github.io/lusca-skill/",
+          site: "https://lucas4ai.github.io/lusca-skill/",
           github: "https://github.com/yjmm10/lusca-skill"
         },
         launched: "2026-07",
-        logo: "https://yjmm10.github.io/lusca-skill/assets/logo.svg",
-        image: "https://yjmm10.github.io/lusca-skill/assets/cover.png"
+        logo: "https://lucas4ai.github.io/lusca-skill/assets/logo.svg",
+        image: "https://lucas4ai.github.io/lusca-skill/assets/cover.png"
       },
       {
         id: "csdn-anno",
@@ -99,7 +99,7 @@
           { en: "CSDN", zh: "CSDN" }
         ],
         links: {
-          site: "https://yjmm10.github.io/csdn-anno/",
+          site: "https://lucas4ai.github.io/csdn-anno/",
           github: "https://github.com/yjmm10/csdn-anno"
         },
         launched: "2026-07",
@@ -120,13 +120,13 @@
           { en: "AI summaries", zh: "AI 汇总" }
         ],
         links: {
-          site: "https://yjmm10.github.io/tech-digest/",
+          site: "https://lucas4ai.github.io/tech-digest/",
           github: "https://github.com/yjmm10/tech-digest",
-          rss: "https://yjmm10.github.io/tech-digest/feed.xml"
+          rss: "https://lucas4ai.github.io/tech-digest/feed.xml"
         },
         launched: "2026-04",
-        logo: "https://yjmm10.github.io/tech-digest/favicon.svg",
-        image: "https://yjmm10.github.io/tech-digest/assets/cover.png"
+        logo: "https://lucas4ai.github.io/tech-digest/favicon.svg",
+        image: "https://lucas4ai.github.io/tech-digest/assets/cover.png"
       },
       {
         id: "mediasync",
@@ -141,13 +141,13 @@
           { en: "Cross-platform", zh: "跨平台" }
         ],
         links: {
-          site: "https://yjmm10.github.io/MediaSync/",
+          site: "https://lucas4ai.github.io/MediaSync/",
           github: "https://github.com/yjmm10/MediaSync",
           download: "https://github.com/yjmm10/MediaSync/releases"
         },
         launched: "2021-05",
-        logo: "https://yjmm10.github.io/MediaSync/assets/logo.png",
-        image: "https://yjmm10.github.io/MediaSync/assets/cover.png"
+        logo: "https://lucas4ai.github.io/MediaSync/assets/logo.png",
+        image: "https://lucas4ai.github.io/MediaSync/assets/cover.png"
       }
     ],
     updated: "2026-11-30"
