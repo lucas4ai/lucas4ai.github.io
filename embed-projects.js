@@ -43,8 +43,8 @@
           github: "https://github.com/lucas4ai/academic-skill-nav"
         },
         launched: "2026-11",
-        logo: "https://lucas4ai.github.io/academic-skill-nav/assets/favicon.svg",
-        image: "https://lucas4ai.github.io/academic-skill-nav/assets/cover.png"
+        logo: "https://img.liferecords.cc/lucas-home/projects/academic-skill-nav-logo.svg",
+        image: "https://img.liferecords.cc/lucas-home/projects/academic-skill-nav-image.webp"
       },
       {
         id: "xhs-trends",
@@ -83,8 +83,8 @@
           github: "https://github.com/lucas4ai/lucas-skill"
         },
         launched: "2026-07",
-        logo: "https://lucas4ai.github.io/lucas-skill/assets/logo.svg",
-        image: "https://lucas4ai.github.io/lucas-skill/assets/cover.png"
+        logo: "https://img.liferecords.cc/lucas-home/projects/lucas-skill-logo.svg",
+        image: "https://img.liferecords.cc/lucas-home/projects/lucas-skill-image.webp"
       },
       {
         id: "csdn-anno",
@@ -103,8 +103,8 @@
           github: "https://github.com/lucas4ai/csdn-anno"
         },
         launched: "2026-07",
-        logo: "https://raw.githubusercontent.com/lucas4ai/csdn-anno/main/site/assets/logo-300x300.png",
-        image: "https://raw.githubusercontent.com/lucas4ai/csdn-anno/main/site/assets/logo-440x280.png"
+        logo: "https://img.liferecords.cc/lucas-home/projects/csdn-anno-logo.png",
+        image: "https://img.liferecords.cc/lucas-home/projects/csdn-anno-image.png"
       },
       {
         id: "tech-digest",
@@ -125,8 +125,8 @@
           rss: "https://lucas4ai.github.io/tech-digest/feed.xml"
         },
         launched: "2026-04",
-        logo: "https://lucas4ai.github.io/tech-digest/favicon.svg",
-        image: "https://lucas4ai.github.io/tech-digest/assets/cover.png"
+        logo: "https://img.liferecords.cc/lucas-home/projects/tech-digest-logo.svg",
+        image: "https://img.liferecords.cc/lucas-home/projects/tech-digest-image.webp"
       },
       {
         id: "mediasync",
@@ -146,8 +146,8 @@
           download: "https://github.com/lucas4ai/MediaSync/releases"
         },
         launched: "2021-05",
-        logo: "https://lucas4ai.github.io/MediaSync/assets/logo.png",
-        image: "https://lucas4ai.github.io/MediaSync/assets/cover.png"
+        logo: "https://img.liferecords.cc/lucas-home/projects/mediasync-logo.png",
+        image: "https://img.liferecords.cc/lucas-home/projects/mediasync-image.webp"
       }
     ],
     updated: "2026-11-30"
