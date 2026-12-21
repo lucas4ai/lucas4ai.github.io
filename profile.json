@@ -6,7 +6,7 @@
     "en": "Independent Developer",
     "zh": "独立开发者"
   },
-  "avatar": "https://lucas4ai.github.io/assets/avatar.webp",
+  "avatar": "https://img.liferecords.cc/lucas-home/profile/avatar.webp",
   "website": "https://lucas4ai.github.io/",
   "slogan": {
     "en": "Technology is an extension of thought, not the end in itself.",
@@ -145,9 +145,9 @@
   "links": {
     "github": "https://github.com/lucas4ai",
     "email": "lucas4ai@outlook.com",
-    "wechat_qr": "https://lucas4ai.github.io/assets/wechat-qr.png",
-    "reward_qr": "https://lucas4ai.github.io/assets/reward-qr.png"
+    "wechat_qr": "https://img.liferecords.cc/lucas-home/profile/wechat_qr.webp",
+    "reward_qr": "https://img.liferecords.cc/lucas-home/profile/reward_qr.png"
   },
   "updated": "2026-11-20",
-  "avatar_alt": "https://lucas4ai.github.io/assets/avatar-alt.webp"
+  "avatar_alt": "https://img.liferecords.cc/lucas-home/profile/avatar_alt.webp"
 }
