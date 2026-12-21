@@ -63,8 +63,8 @@
           github: "https://github.com/lucas4ai/xhs-trends"
         },
         launched: "2026-11",
-        logo: "https://raw.githubusercontent.com/lucas4ai/xhs-trends/main/assets/logo.svg",
-        image: "https://raw.githubusercontent.com/lucas4ai/xhs-trends/main/assets/cover.png"
+        logo: "https://img.liferecords.cc/lucas-home/projects/xhs-trends-logo.svg",
+        image: "https://img.liferecords.cc/lucas-home/projects/xhs-trends-image.png"
       },
       {
         id: "lucas-skill",
